@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>私立 翠ヶ丘高等学校｜部活動紹介</title>
+  <meta name="description" content="学校法人 翠ヶ丘学園 私立 翠ヶ丘高等学校（すいがおかこうとうがっこう）の公式Webサイトです。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L54 13v19c0 14.5-9.5 25.5-22 28C19.5 57.5 10 46.5 10 32V13L32 4z' fill='%231e3a5f' stroke='%23b08d57' stroke-width='3'/%3E%3Cpath d='M20 40l9-15 6 9 5-7 6 13H20z' fill='%23f6f7f9'/%3E%3Ccircle cx='32' cy='18' r='2.8' fill='%23b08d57'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --navy-dark: #142842;
+      --green: #1f4d3f;
+      --green-soft: #eef5f2;
+      --slate: #475569;
+      --gold: #b08d57;
+      --gold-soft: #f6efe4;
+      --bg: #f5f7f8;
+      --card: #ffffff;
+      --border: #d6e0e8;
+      --border-light: #e7edf2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --danger-bg: #f8f1f1;
+      --danger-text: #8b3a3a;
+      --danger-border: #e5caca;
+      --radius: 10px;
+      --shadow-sm: 0 1px 3px rgba(20, 40, 66, 0.06);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.18);
+      --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ボタン内子要素によるタップ判定の阻害を防止 */
+    button svg,
+    button path,
+    button line,
+    button circle,
+    button rect,
+    button span {
+      pointer-events: none;
+    }
+
+    .site-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= Header ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 14px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 6px 2px;
+      text-align: left;
+      min-height: 44px;
+    }
+
+    .brand-btn:active {
+      opacity: 0.72;
+    }
+
+    .brand-crest {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .desktop-nav button {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 10px 14px;
+      min-height: 44px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .desktop-nav button:hover {
+      color: var(--navy);
+    }
+
+    .desktop-nav button.is-active {
+      color: var(--navy);
+      border-bottom-color: var(--green);
+    }
+
+    #menuToggle {
+      position: relative;
+      z-index: 1100;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    #menuToggle:active {
+      background: #eef2f6;
+    }
+
+    /* ================= Mobile Drawer (非表示時は display: none) ================= */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 1500;
+    }
+
+    .drawer-backdrop.is-open {
+      display: block;
+    }
+
+    .drawer-panel {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(82vw, 320px);
+      background: #ffffff;
+      z-index: 1600;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: var(--shadow-md);
+    }
+
+    .drawer-panel.is-open {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      height: 60px;
+      padding: 0 12px 0 18px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .drawer-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.08em;
+    }
+
+    #drawerClose {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #drawerClose:active {
+      background: #f1f5f9;
+    }
+
+    .drawer-list {
+      padding: 12px 12px 160px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .drawer-item {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .drawer-item:active {
+      background: #eef2f6;
+    }
+
+    .drawer-item.is-active {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: var(--border-light);
+      margin: 6px 10px;
+    }
+
+    .drawer-chevron {
+      color: #94a3b8;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* ================= Main Content ================= */
+    .site-main {
+      flex: 1;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 16px 160px;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.is-active {
+      display: block;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb button {
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+      font-size: 12px;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .breadcrumb .current {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card + .card {
+      margin-top: 14px;
+    }
+
+    .page-title {
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .page-lead {
+      margin: 0;
+      font-size: 14px;
+      color: var(--slate);
+      line-height: 1.7;
+    }
+
+    .section-heading {
+      margin: 22px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .section-heading::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 2px;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    /* ================= Home Page ================= */
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, #1e3a5f 0%, #163732 100%);
+      color: #ffffff;
+      padding: 32px 20px 28px;
+      text-align: center;
+      border: 1px solid var(--navy-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-crest {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .hero-kicker {
+      margin: 0 0 4px;
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      color: #eadbb9;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-motto {
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 3px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(234, 219, 185, 0.45);
+      font-size: 12.5px;
+      color: #f4ebd7;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-lead {
+      margin: 0 auto;
+      max-width: 540px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.75;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .quick-card {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-card:active {
+      border-color: var(--green);
+      background: #f8fafc;
+    }
+
+    .quick-card-title {
+      margin: 0 0 3px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .quick-card-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .notice-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notice-row {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .notice-row + .notice-row {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .notice-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+
+    .notice-date {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .notice-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .notice-text {
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    /* ================= Clubs Page ================= */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0 4px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate);
+      white-space: nowrap;
+    }
+
+    .filter-pill.is-active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .club-group.is-hidden {
+      display: none;
+    }
+
+    .club-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .club-card {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .club-card:active {
+      border-color: var(--navy);
+      background: #fafbfd;
+    }
+
+    .club-card.is-abolished {
+      background: #fbfcfd;
+      border-color: #d6dde6;
+    }
+
+    .club-card-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #eef2f7;
+      color: var(--navy);
+      border: 1px solid #d5dfea;
+    }
+
+    .badge-culture {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: #c8dcd4;
+    }
+
+    .badge-abolished {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .club-name {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .club-summary {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--slate);
+      line-height: 1.65;
+    }
+
+    .club-meta {
+      padding-top: 9px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .club-detail-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      text-align: right;
+    }
+
+    /* ================= Access Page ================= */
+    .info-dl {
+      margin: 12px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .info-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .info-row dt {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .info-row dd {
+      margin: 0;
+      color: #334155;
+    }
+
+    .map-box {
+      margin-top: 14px;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .map-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ================= Principal Page ================= */
+    .principal-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .principal-photo-frame {
+      width: 168px;
+      height: 210px;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(30, 58, 95, 0.06);
+    }
+
+    .principal-photo-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 14px;
+      text-align: center;
+      background: #f3f5f7;
+      color: #64748b;
+      z-index: 1;
+    }
+
+    .placeholder-camera-icon {
+      width: 28px;
+      height: 28px;
+      color: #94a3b8;
+    }
+
+    .placeholder-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.06em;
+    }
+
+    .placeholder-note {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #64748b;
+    }
+
+    #principalPhotoImg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      display: block;
+    }
+
+    #principalPhotoImg.is-hidden {
+      display: none;
+    }
+
+    .principal-body {
+      font-size: 14.5px;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    .principal-body p {
+      margin: 0 0 12px;
+    }
+
+    .principal-sign {
+      margin-top: 18px;
+      text-align: right;
+      line-height: 1.55;
+    }
+
+    .principal-sign-role {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .principal-sign-name {
+      display: block;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .principal-kana {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .principal-term {
+      display: block;
+      font-size: 12px;
+      color: var(--slate);
+      margin-top: 4px;
+    }
+
+    .history-entry-wrap {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .history-link-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--navy);
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .history-link-btn:active {
+      background: #edf2f7;
+    }
+
+    /* ================= History Page ================= */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .history-table th,
+    .history-table td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .history-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .history-table th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .history-table tr.is-current {
+      background: var(--green-soft);
+    }
+
+    .history-name {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .history-kana {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 400;
+      margin-left: 2px;
+    }
+
+    .badge-current {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .timeline {
+      list-style: none;
+      margin: 14px 0 0 8px;
+      padding: 0 0 0 18px;
+      border-left: 2px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline li {
+      position: relative;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px var(--green);
+    }
+
+    .timeline-year {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .timeline-text {
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      border: 1px solid var(--navy);
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .btn-outline:active {
+      background: #edf2f8;
+    }
+
+    /* ================= Club Detail Modal (非表示時は display: none) ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1700;
+      background: rgba(15, 23, 42, 0.56);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 440px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 20px 18px 22px;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 6px 0 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    #clubModalClose {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      min-height: 40px;
+      border: 0;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-desc {
+      margin: 0 0 14px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .modal-meta {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--slate);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-actions {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    /* ================= Footer ================= */
+    .site-footer {
+      background: var(--navy);
+      color: #ffffff;
+      margin-top: auto;
+      padding-bottom: 160px;
+    }
+
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 26px 16px 24px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .footer-school {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .footer-info {
+      margin: 0;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.75;
+    }
+
+    .footer-bottom {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+    }
+
+    .footer-links button {
+      background: transparent;
+      border: 0;
+      padding: 8px 0;
+      min-height: 44px;
+      font-size: 13px;
+      color: rgba(226, 232, 240, 0.92);
+    }
+
+    .footer-links button:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    /* ================= Responsive ================= */
+    @media (min-width: 640px) {
+      .club-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .quick-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .principal-layout {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+      .principal-photo-frame {
+        margin: 0;
+      }
+      .notice-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+      }
+      .info-row {
+        flex-direction: row;
+        gap: 14px;
+      }
+      .info-row dt {
+        width: 96px;
+        flex-shrink: 0;
+      }
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: flex;
+      }
+      #menuToggle {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <!-- ==================== HEADER ==================== -->
+    <header class="site-header">
+      <div class="header-inner">
+        <button type="button" class="brand-btn" data-route="home" aria-label="ホームへ移動">
+          <svg class="brand-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 5L53 14v17c0 13.8-9 24.4-21 27C20 55.4 11 44.8 11 31V14L32 5z" fill="#1e3a5f" stroke="#b08d57" stroke-width="2.5"/>
+            <path d="M21 38l8-13 5 8 4-6 6 11H21z" fill="#f6f7f9"/>
+            <line x1="25" y1="41.5" x2="39" y2="41.5" stroke="#b08d57" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="32" cy="19" r="2.2" fill="#b08d57"/>
+          </svg>
+          <span>
+            <span class="brand-sub" id="headerCorpName">学校法人 翠ヶ丘学園</span>
+            <span class="brand-name" id="headerSchoolName">私立 翠ヶ丘高等学校</span>
+          </span>
+        </button>
+
+        <!-- PCナビゲーション（厳守：4項目のみ） -->
+        <nav class="desktop-nav" aria-label="メインナビゲーション">
+          <button type="button" data-route="home">ホーム</button>
+          <button type="button" data-route="clubs" class="is-active">部活動紹介</button>
+          <button type="button" data-route="access">アクセス</button>
+          <button type="button" data-route="principal">校長あいさつ</button>
+        </nav>
+
+        <!-- スマホメニュー開閉ボタン -->
+        <button type="button" id="menuToggle" aria-label="メニューを開く" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6.5" x2="21" y2="6.5"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17.5" x2="21" y2="17.5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MOBILE DRAWER（厳守：4項目のみ） ==================== -->
+    <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside id="drawerPanel" class="drawer-panel" aria-label="サイトメニュー" aria-hidden="true">
+      <div class="drawer-head">
+        <span class="drawer-title">メニュー</span>
+        <button type="button" id="drawerClose" aria-label="メニューを閉じる">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-list" aria-label="モバイルナビゲーション">
+        <button type="button" class="drawer-item" data-route="home">
+          <span>ホーム</span><span class="drawer-chevron">›</span>
+        </button>
+        <button type="button" class="drawer-item is-active" data-route="clubs">
+          <span>部活動紹介</span><span class="drawer-chevron">›</span>
+        </button>
+        <button type="button" class="drawer-item" data-route="access">
+          <span>アクセス</span><span class="drawer-chevron">›</span>
+        </button>
+        <div class="drawer-divider"></div>
+        <button type="button" class="drawer-item" data-route="principal">
+          <span>校長あいさつ</span><span class="drawer-chevron">›</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ==================== MAIN（全5ページを静的HTMLで直書き） ==================== -->
+    <main class="site-main">
+
+      <!-- 1. ホーム -->
+      <section id="page-home" class="page-section" aria-labelledby="title-home">
+        <div class="hero-banner">
+          <svg class="hero-bg-svg" viewBox="0 0 640 240" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="640" height="240" fill="#142842"/>
+            <path d="M0 202H640V240H0V202Z" fill="#334155"/>
+            <rect x="88" y="114" width="184" height="88" fill="#f6f7f9" fill-opacity="0.28"/>
+            <rect x="282" y="84" width="84" height="118" fill="#f6f7f9" fill-opacity="0.38"/>
+            <rect x="376" y="122" width="166" height="80" fill="#f6f7f9" fill-opacity="0.24"/>
+            <path d="M324 58l8 26h-16l8-26z" fill="#b08d57"/>
+          </svg>
+          <div class="hero-inner">
+            <svg class="hero-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M32 5L53 14v17c0 13.8-9 24.4-21 27C20 55.4 11 44.8 11 31V14L32 5z" fill="#142842" stroke="#b08d57" stroke-width="2.5"/>
+              <path d="M21 38l8-13 5 8 4-6 6 11H21z" fill="#f6f7f9"/>
+              <circle cx="32" cy="19" r="2.2" fill="#b08d57"/>
+            </svg>
+            <p class="hero-kicker" id="heroCorpName">学校法人 翠ヶ丘学園</p>
+            <h1 id="title-home" class="hero-title">私立 翠ヶ丘高等学校</h1>
+            <p class="hero-motto">建学の精神「自律・探求・協働」</p>
+            <p class="hero-lead">落ち着いた環境のもと、確かな基礎学力と主体的な学び、そして充実した部活動を通して、社会で活きる力を育みます。</p>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <button type="button" class="quick-card" data-route="clubs">
+            <div>
+              <h3 class="quick-card-title">部活動紹介</h3>
+              <p class="quick-card-desc">運動部・文化部の活動一覧</p>
+            </div>
+            <span class="drawer-chevron">›</span>
+          </button>
+          <button type="button" class="quick-card" data-route="access">
+            <div>
+              <h3 class="quick-card-title">アクセス</h3>
+              <p class="quick-card-desc">所在地・最寄駅・略図</p>
+            </div>
+            <span class="drawer-chevron">›</span>
+          </button>
+          <button type="button" class="quick-card" data-route="principal">
+            <div>
+              <h3 class="quick-card-title">校長あいさつ</h3>
+              <p class="quick-card-desc">新学校長からのご挨拶</p>
+            </div>
+            <span class="drawer-chevron">›</span>
+          </button>
+        </div>
+
+        <h2 class="section-heading">お知らせ</h2>
+        <div class="notice-box" id="noticeList">
+          <div class="notice-row">
+            <div class="notice-meta">
+              <span class="notice-date">2027.04.01</span>
+              <span class="notice-tag">学校案内</span>
+            </div>
+            <span class="notice-text">第11代 校長就任のお知らせ（2027年4月付）。</span>
+          </div>
+          <div class="notice-row">
+            <div class="notice-meta">
+              <span class="notice-date">2027.04.01</span>
+              <span class="notice-tag">部活動</span>
+            </div>
+            <span class="notice-text">2027年度の部活動一覧・活動場所情報を更新しました。</span>
+          </div>
+          <div class="notice-row">
+            <div class="notice-meta">
+              <span class="notice-date">2027.04.05</span>
+              <span class="notice-tag">説明会</span>
+            </div>
+            <span class="notice-text">2027年度 第1回学校説明会（6月開催）の日程を公開しました。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 部活動紹介（初期表示 is-active） -->
+      <section id="page-clubs" class="page-section is-active" aria-labelledby="title-clubs">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <button type="button" data-route="home">ホーム</button>
+          <span>›</span>
+          <span class="current">部活動紹介</span>
+        </nav>
+
+        <div class="card">
+          <h1 id="title-clubs" class="page-title">部活動紹介</h1>
+          <p class="page-lead">本校で活動している運動部・文化部の一覧です。各カードをタップすると活動詳細をご覧いただけます。</p>
+        </div>
+
+        <div class="filter-row" role="tablist" aria-label="部活動の絞り込み">
+          <button type="button" class="filter-pill is-active" data-filter="all">すべて</button>
+          <button type="button" class="filter-pill" data-filter="sports">運動部</button>
+          <button type="button" class="filter-pill" data-filter="culture">文化部</button>
+        </div>
+
+        <div class="club-group" data-category="sports">
+          <h2 class="section-heading">運動部</h2>
+          <div class="club-grid" id="sportsClubGrid">
+            <button type="button" class="club-card" data-club-id="baseball">
+              <div>
+                <div class="club-card-top">
+                  <span class="badge">運動部</span>
+                </div>
+                <h3 class="club-name">野球部</h3>
+                <p class="club-summary">基礎練習とチームワークを大切に、公式戦での上位進出を目指して日々活動しています。</p>
+              </div>
+              <div class="club-meta">
+                <span>活動日：火〜日（月曜休養日）</span>
+                <span>場所：第1グラウンド</span>
+              </div>
+              <span class="club-detail-hint">詳細を見る ›</span>
+            </button>
+
+            <button type="button" class="club-card" data-club-id="soccer">
+              <div>
+                <div class="club-card-top">
+                  <span class="badge">運動部</span>
+                </div>
+                <h3 class="club-name">サッカー部</h3>
+                <p class="club-summary">確かな基礎技術と判断力を磨きながら、互いに声を掛け合って集中して練習しています。</p>
+              </div>
+              <div class="club-meta">
+                <span>活動日：月・水・木・金・土</span>
+                <span>場所：第2グラウンド</span>
+              </div>
+              <span class="club-detail-hint">詳細を見る ›</span>
+            </button>
+
+            <button type="button" class="club-card" data-club-id="basketball">
+              <div>
+                <div class="club-card-top">
+                  <span class="badge">運動部</span>
+                </div>
+                <h3 class="club-name">バスケットボール部</h3>
+                <p class="club-summary">基礎体力とスピーディーな連携を重視し、男女それぞれ体育館で意欲的に練習しています。</p>
+              </div>
+              <div class="club-meta">
+                <span>活動日：月・水・木・金・土</span>
+                <span>場所：体育館</span>
+              </div>
+              <span class="club-detail-hint">詳細を見る ›</span>
+            </button>
+
+            <button type="button" class="club-card" data-club-id="track">
+              <div>
+                <div class="club-card-top">
+                  <span class="badge">運動部</span>
+                </div>
+                <h3 class="club-name">陸上競技部</h3>
+                <p class="club-summary">短距離・長距離・跳躍など、各自の専門種目に応じて無理のない計画で記録更新に挑みます。</p>
+              </div>
+              <div class="club-meta">
+                <span>活動日：火・木・金・土</span>
+                <span>場所：第1グラウンド</span>
+              </div>
+              <span class="club-detail-hint">詳細を見る ›</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="club-group" data-category="culture">
+          <h2 class="section-heading">文化部</h2>
+          <div class="club-grid" id="cultureClubGrid">
+            <button type="button" class="club-card" data-club-id="brass">
+              <div>
+                <div class="club-card-top">
+                  <span class="badge badge-culture">文化部</span>
+                </div>
+                <h3 class="club-name">吹奏楽部</h3>
+                <p class="club-summary">学校行事での演奏や定期演奏会に向けて、パート練習と合奏に丁寧に取り組んでいます。</p>
+              </div>
+              <div class="club-meta">
+                <span>活動日：月・火・木・金・土</span>
+                <span>場所：本館 音楽室</span>
+              </div>
+              <span class="club-detail-hint">詳細を見る ›</span>
+            </button>
+
+            <button type="button" class="club-card" data-club-id="art">
+              <div>
+                <div class="club-card-top">
+                  <span class="badge badge-culture">文化部</span>
+                </div>
+                <h3 class="club-name">美術部</h3>
+                <p class="club-summary">油彩・水彩・イラストなど、各自のテーマで制作を進め、文化祭での展示発表を行っています。</p>
+              </div>
+              <div class="club-meta">
+                <span>活動日：月・水・金</span>
+                <span>場所：本館 美術室</span>
+              </div>
+              <span class="club-detail-hint">詳細を見る ›</span>
+            </button>
+
+            <button type="button" class="club-card is-abolished" data-club-id="sf">
+              <div>
+                <div class="club-card-top">
+                  <span class="badge badge-culture">文化部</span>
+                  <span class="badge badge-abolished">廃部</span>
+                  <span class="badge badge-abolished">2025年度をもって廃部</span>
+                </div>
+                <h3 class="club-name">SF研究部</h3>
+                <p class="club-summary">SF小説や映画の鑑賞・考察を行っていましたが、2025年度をもって廃部となりました。現在は新規部員募集および活動を行っておりません。</p>
+              </div>
+              <div class="club-meta">
+                <span>状況：廃部（2025年度末）</span>
+                <span>旧活動場所：特別教室棟 準備室</span>
+              </div>
+              <span class="club-detail-hint">詳細を見る ›</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. アクセス -->
+      <section id="page-access" class="page-section" aria-labelledby="title-access">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <button type="button" data-route="home">ホーム</button>
+          <span>›</span>
+          <span class="current">アクセス</span>
+        </nav>
+
+        <div class="card">
+          <h1 id="title-access" class="page-title">アクセス</h1>
+          <dl class="info-dl" id="accessList">
+            <div class="info-row">
+              <dt>所在地</dt>
+              <dd>〒224-0000 神奈川県横浜市翠ヶ丘1-2-3</dd>
+            </div>
+            <div class="info-row">
+              <dt>最寄駅</dt>
+              <dd>翠ヶ丘駅 東口より徒歩約12分</dd>
+            </div>
+            <div class="info-row">
+              <dt>バス</dt>
+              <dd>翠ヶ丘駅東口バスターミナルより「翠ヶ丘高校前」下車 徒歩2分</dd>
+            </div>
+            <div class="info-row">
+              <dt>受付時間</dt>
+              <dd>平日 8:30〜16:30（事務室）</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="map-box">
+          <svg viewBox="0 0 420 136" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="翠ヶ丘駅から翠ヶ丘高校までの略図">
+            <rect width="420" height="136" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+            <line x1="108" y1="68" x2="296" y2="68" stroke="#1f4d3f" stroke-width="3" stroke-dasharray="6 5"/>
+            <rect x="18" y="46" width="92" height="44" rx="6" fill="#ffffff" stroke="#1e3a5f" stroke-width="2"/>
+            <text x="64" y="72" text-anchor="middle" fill="#1e3a5f" font-size="11.5" font-weight="700">翠ヶ丘駅</text>
+            <text x="202" y="54" text-anchor="middle" fill="#334155" font-size="11" font-weight="600">東口 徒歩約12分</text>
+            <text x="202" y="88" text-anchor="middle" fill="#64748b" font-size="10">バス約5分「翠ヶ丘高校前」</text>
+            <rect x="294" y="44" width="108" height="48" rx="6" fill="#1e3a5f"/>
+            <text x="348" y="72" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">翠ヶ丘高校</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 4. 校長あいさつ（沿革・歴代校長への唯一の入口） -->
+      <section id="page-principal" class="page-section" aria-labelledby="title-principal">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <button type="button" data-route="home">ホーム</button>
+          <span>›</span>
+          <span class="current">校長あいさつ</span>
+        </nav>
+
+        <div class="card">
+          <h1 id="title-principal" class="page-title">校長あいさつ</h1>
+
+          <div class="principal-layout">
+            <div class="principal-photo-frame">
+              <div class="principal-photo-placeholder" id="principalPhotoPlaceholder">
+                <svg class="placeholder-camera-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+                <span class="placeholder-title">写真準備中</span>
+                <span class="placeholder-note">就任直後のため、撮影完了後に掲載予定です。</span>
+              </div>
+              <img id="principalPhotoImg" class="is-hidden" alt="第11代 学校長 桐生 誠一">
+            </div>
+
+            <div class="principal-body">
+              <p>私立 翠ヶ丘高等学校の公式サイトをご覧いただき、誠にありがとうございます。</p>
+              <p>このたび、2027年4月より第11代校長を拝命いたしました、桐生 誠一でございます。</p>
+              <p>本校は1977年4月の創立以来、「自律・探求・協働」を建学の精神に掲げ、落ち着いた環境の中で生徒一人ひとりが自ら考え、周囲と協力しながら成長していける学校を目指してまいりました。</p>
+              <p>これからも保護者の皆さま、地域の皆さまと手を携え、日々の教育活動を丁寧に進めてまいります。</p>
+
+              <div class="principal-sign">
+                <span class="principal-sign-role" id="principalRoleDisplay">私立 翠ヶ丘高等学校 第11代学校長</span>
+                <span class="principal-sign-name" id="principalNameDisplay">桐生 誠一</span>
+                <span class="principal-kana" id="principalKanaDisplay">きりゅう せいいち</span>
+                <span class="principal-term" id="principalTermDisplay">任期：2027年4月〜2032年3月（予定）</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="history-entry-wrap">
+            <button type="button" class="history-link-btn" data-route="history">
+              <span>学校の沿革・歴代校長を見る</span>
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 沿革・歴代校長（全メニューから非表示、校長あいさつからのみ遷移可） -->
+      <section id="page-history" class="page-section" aria-labelledby="title-history">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <button type="button" data-route="home">ホーム</button>
+          <span>›</span>
+          <button type="button" data-route="principal">校長あいさつ</button>
+          <span>›</span>
+          <span class="current">沿革・歴代校長</span>
+        </nav>
+
+        <div class="card">
+          <h1 id="title-history" class="page-title">沿革・歴代校長</h1>
+          <h2 class="section-heading" style="margin-top:12px;">歴代校長一覧</h2>
+          <div class="table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>代</th>
+                  <th>氏名</th>
+                  <th>任期</th>
+                  <th>備考</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr>
+                  <td>初代</td>
+                  <td class="history-name">桐生 正義</td>
+                  <td>1977年4月〜1982年3月</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>第2代</td>
+                  <td class="history-name">桐生 義彦</td>
+                  <td>1982年4月〜1987年3月</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>第3代</td>
+                  <td class="history-name">桐生 邦夫</td>
+                  <td>1987年4月〜1992年3月</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>第4代</td>
+                  <td class="history-name">桐生 健太郎</td>
+                  <td>1992年4月〜1997年3月</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>第5代</td>
+                  <td class="history-name">桐生 康弘</td>
+                  <td>1997年4月〜2002年3月</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>第6代</td>
+                  <td class="history-name">桐生 隆司</td>
+                  <td>2002年4月〜2007年3月</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>第7代</td>
+                  <td class="history-name">桐生 孝一</td>
+                  <td>2007年4月〜2012年3月</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>第8代</td>
+                  <td class="history-name">桐生 直人</td>
+                  <td>2012年4月〜2017年3月</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>第9代</td>
+                  <td class="history-name">桐生 茂樹</td>
+                  <td>2017年4月〜2022年3月</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>第10代</td>
+                  <td class="history-name">桐生 俊介</td>
+                  <td>2022年4月〜2027年3月</td>
+                  <td></td>
+                </tr>
+                <tr class="is-current">
+                  <td>第11代</td>
+                  <td class="history-name">桐生 誠一<span class="history-kana">（きりゅう せいいち）</span></td>
+                  <td>2027年4月〜2032年3月（予定）</td>
+                  <td><span class="badge-current">現職</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-heading" style="margin-top:0;">学校の沿革</h2>
+          <ol class="timeline" id="historyTimeline">
+            <li>
+              <div class="timeline-year">1977年4月</div>
+              <div class="timeline-text">学校法人 翠ヶ丘学園 設立、私立 翠ヶ丘高等学校 開校（初代校長：桐生 正義）</div>
+            </li>
+            <li>
+              <div class="timeline-year">1991年9月</div>
+              <div class="timeline-text">特別教室棟 竣工</div>
+            </li>
+            <li>
+              <div class="timeline-year">2010年3月</div>
+              <div class="timeline-text">体育館・第1グラウンド改修完了</div>
+            </li>
+            <li>
+              <div class="timeline-year">2026年3月</div>
+              <div class="timeline-text">SF研究部 2025年度をもって廃部</div>
+            </li>
+            <li>
+              <div class="timeline-year">2027年4月</div>
+              <div class="timeline-text">創立50周年、第11代 桐生 誠一 校長就任</div>
+            </li>
+          </ol>
+        </div>
+
+        <div style="margin-top:18px; text-align:center;">
+          <button type="button" class="btn-outline" data-route="principal">‹ 校長あいさつへ戻る</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 部活動詳細モーダル（非表示時は display: none） ==================== -->
+    <div id="clubModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="clubModalTitle" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <div id="clubModalBadges" class="club-card-top" style="margin-bottom:0;"></div>
+            <h2 id="clubModalTitle" class="modal-title"></h2>
+          </div>
+          <button type="button" id="clubModalClose" aria-label="閉じる">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"/>
+              <line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <p id="clubModalDesc" class="modal-desc"></p>
+        <div id="clubModalMeta" class="modal-meta"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="clubModalCloseBtn">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== FOOTER（厳守：4項目のみ） ==================== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <svg class="brand-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 5L53 14v17c0 13.8-9 24.4-21 27C20 55.4 11 44.8 11 31V14L32 5z" fill="#142842" stroke="#b08d57" stroke-width="2.5"/>
+            <path d="M21 38l8-13 5 8 4-6 6 11H21z" fill="#f6f7f9"/>
+            <circle cx="32" cy="19" r="2.2" fill="#b08d57"/>
+          </svg>
+          <p class="footer-school" id="footerSchoolName">私立 翠ヶ丘高等学校</p>
+        </div>
+        <p class="footer-info" id="footerContactInfo">
+          〒224-0000 神奈川県横浜市翠ヶ丘1-2-3<br>
+          TEL：045-000-0000（事務室受付：平日 8:30〜16:30）
+        </p>
+        <div class="footer-bottom">
+          <div class="footer-links">
+            <button type="button" data-route="home">ホーム</button>
+            <button type="button" data-route="clubs">部活動紹介</button>
+            <button type="button" data-route="access">アクセス</button>
+            <button type="button" data-route="principal">校長あいさつ</button>
+          </div>
+          <p class="footer-copy" id="footerCopy">© 2027 学校法人 翠ヶ丘学園 私立 翠ヶ丘高等学校</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * SCHOOL_DATA（一括編集用データ）
+     * 学校情報・校長写真・歴代校長・沿革・部活動・お知らせ・アクセスをここで編集できます。
+     */
+    const SCHOOL_DATA = {
+      corpName: "学校法人 翠ヶ丘学園",
+      schoolName: "私立 翠ヶ丘高等学校",
+      copyright: "© 2027 学校法人 翠ヶ丘学園 私立 翠ヶ丘高等学校",
+
+      // 校長写真：撮影完了後に URL または Base64データURI（data:image/jpeg;base64,...）を設定すると自動表示されます。
+      // 空文字 "" のあいだは画像リクエストを行わず「写真準備中」の枠のみ表示します。
+      principalPhotoSrc: "",
+
+      // 現職校長情報（2027年4月就任）
+      principalGen: "第11代",
+      principalName: "桐生 誠一",
+      principalKana: "きりゅう せいいち",
+      principalTerm: "2027年4月〜2032年3月（予定）",
+      principalTermLabel: "任期：2027年4月〜2032年3月（予定）",
+
+      // 歴代校長一覧（1977年4月創立、すべて5年ちょうど・4月〜3月で重複・空白なし）
+      // ※各歴代校長の名前はここで自由に差し替え可能です。
+      historyPrincipals: [
+        { gen: "初代", name: "桐生 正義", kana: "", term: "1977年4月〜1982年3月", current: false },
+        { gen: "第2代", name: "桐生 義彦", kana: "", term: "1982年4月〜1987年3月", current: false },
+        { gen: "第3代", name: "桐生 邦夫", kana: "", term: "1987年4月〜1992年3月", current: false },
+        { gen: "第4代", name: "桐生 健太郎", kana: "", term: "1992年4月〜1997年3月", current: false },
+        { gen: "第5代", name: "桐生 康弘", kana: "", term: "1997年4月〜2002年3月", current: false },
+        { gen: "第6代", name: "桐生 隆司", kana: "", term: "2002年4月〜2007年3月", current: false },
+        { gen: "第7代", name: "桐生 孝一", kana: "", term: "2007年4月〜2012年3月", current: false },
+        { gen: "第8代", name: "桐生 直人", kana: "", term: "2012年4月〜2017年3月", current: false },
+        { gen: "第9代", name: "桐生 茂樹", kana: "", term: "2017年4月〜2022年3月", current: false },
+        { gen: "第10代", name: "桐生 俊介", kana: "", term: "2022年4月〜2027年3月", current: false },
+        { gen: "第11代", name: "桐生 誠一", kana: "きりゅう せいいち", term: "2027年4月〜2032年3月（予定）", current: true }
+      ],
+
+      // 沿革タイムライン
+      timeline: [
+        { year: "1977年4月", text: "学校法人 翠ヶ丘学園 設立、私立 翠ヶ丘高等学校 開校（初代校長：桐生 正義）" },
+        { year: "1991年9月", text: "特別教室棟 竣工" },
+        { year: "2010年3月", text: "体育館・第1グラウンド改修完了" },
+        { year: "2026年3月", text: "SF研究部 2025年度をもって廃部" },
+        { year: "2027年4月", text: "創立50周年、第11代 桐生 誠一 校長就任" }
+      ],
+
+      // お知らせ（ホーム）
+      notices: [
+        { date: "2027.04.01", tag: "学校案内", text: "第11代 校長就任のお知らせ（2027年4月付）。" },
+        { date: "2027.04.01", tag: "部活動", text: "2027年度の部活動一覧・活動場所情報を更新しました。" },
+        { date: "2027.04.05", tag: "説明会", text: "2027年度 第1回学校説明会（6月開催）の日程を公開しました。" }
+      ],
+
+      // 部活動データ
+      clubs: [
+        {
+          id: "baseball",
+          category: "sports",
+          categoryLabel: "運動部",
+          name: "野球部",
+          summary: "基礎練習とチームワークを大切に、公式戦での上位進出を目指して日々活動しています。",
+          detail: "週6日、キャッチボール・ノック・打撃練習などの基礎を徹底し、学年を問わず声を掛け合いながら公式戦での勝利を目指しています。初心者から経験者まで幅広く在籍しています。",
+          days: "活動日：火〜日（月曜休養日）",
+          location: "場所：第1グラウンド",
+          abolished: false
+        },
+        {
+          id: "soccer",
+          category: "sports",
+          categoryLabel: "運動部",
+          name: "サッカー部",
+          summary: "確かな基礎技術と判断力を磨きながら、互いに声を掛け合って集中して練習しています。",
+          detail: "パス＆コントロールと守備の連係をテーマに、限られた時間の中で質の高い練習を心がけています。週末は近隣校との練習試合も定期的に実施しています。",
+          days: "活動日：月・水・木・金・土",
+          location: "場所：第2グラウンド",
+          abolished: false
+        },
+        {
+          id: "basketball",
+          category: "sports",
+          categoryLabel: "運動部",
+          name: "バスケットボール部",
+          summary: "基礎体力とスピーディーな連携を重視し、男女それぞれ体育館で意欲的に練習しています。",
+          detail: "ディフェンスのフットワークや速攻の連係を中心に練習しています。体育館の割当日に合わせてトレーニング室での基礎体力づくりも行っています。",
+          days: "活動日：月・水・木・金・土",
+          location: "場所：体育館",
+          abolished: false
+        },
+        {
+          id: "track",
+          category: "sports",
+          categoryLabel: "運動部",
+          name: "陸上競技部",
+          summary: "短距離・長距離・跳躍など、各自の専門種目に応じて無理のない計画で記録更新に挑みます。",
+          detail: "それぞれの種目・体力に合わせたメニューを組み、フォームの改善と自己ベスト更新を目標に活動しています。他の運動部員からの応援も励みになっています。",
+          days: "活動日：火・木・金・土",
+          location: "場所：第1グラウンド",
+          abolished: false
+        },
+        {
+          id: "brass",
+          category: "culture",
+          categoryLabel: "文化部",
+          name: "吹奏楽部",
+          summary: "学校行事での演奏や定期演奏会に向けて、パート練習と合奏に丁寧に取り組んでいます。",
+          detail: "入学式・体育祭・文化祭での演奏のほか、地域イベントへの参加も行っています。楽器未経験で入部する生徒も多く、先輩が基礎からサポートします。",
+          days: "活動日：月・火・木・金・土",
+          location: "場所：本館 音楽室",
+          abolished: false
+        },
+        {
+          id: "art",
+          category: "culture",
+          categoryLabel: "文化部",
+          name: "美術部",
+          summary: "油彩・水彩・イラストなど、各自のテーマで制作を進め、文化祭での展示発表を行っています。",
+          detail: "静物デッサンや自由制作を通じて表現の幅を広げています。年に一度の校内展示と地域作品展への出品を目標に、落ち着いた雰囲気で活動しています。",
+          days: "活動日：月・水・金",
+          location: "場所：本館 美術室",
+          abolished: false
+        },
+        {
+          id: "sf",
+          category: "culture",
+          categoryLabel: "文化部",
+          name: "SF研究部",
+          summary: "SF小説や映画の鑑賞・考察を行っていましたが、2025年度をもって廃部となりました。現在は新規部員募集および活動を行っておりません。",
+          detail: "SF小説・映画の輪読会や作品考察、文化祭での会誌発行などを行っておりましたが、部員減少に伴い2025年度をもって廃部となりました。現在、新規部員の募集および活動は行っておりません。",
+          days: "状況：廃部（2025年度末）",
+          location: "旧活動場所：特別教室棟 準備室",
+          abolished: true,
+          statusBadge: "2025年度をもって廃部"
+        }
+      ],
+
+      // アクセス情報
+      access: {
+        address: "〒224-0000 神奈川県横浜市翠ヶ丘1-2-3",
+        station: "翠ヶ丘駅 東口より徒歩約12分",
+        bus: "翠ヶ丘駅東口バスターミナルより「翠ヶ丘高校前」下車 徒歩2分",
+        hours: "平日 8:30〜16:30（事務室）",
+        tel: "045-000-0000"
+      }
+    };
+
+    const VALID_ROUTES = ["home", "clubs", "access", "principal", "history"];
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ========================================================================
+     * 1. デリゲートclickリスナー（データ反映処理より先に登録）
+     * ======================================================================== */
+    try {
+      function setDrawerOpen(isOpen) {
+        var panel = document.getElementById("drawerPanel");
+        var backdrop = document.getElementById("drawerBackdrop");
+        var toggle = document.getElementById("menuToggle");
+        if (panel) {
+          panel.classList.toggle("is-open", isOpen);
+          panel.setAttribute("aria-hidden", isOpen ? "false" : "true");
+        }
+        if (backdrop) {
+          backdrop.classList.toggle("is-open", isOpen);
+          backdrop.setAttribute("aria-hidden", isOpen ? "false" : "true");
+        }
+        if (toggle) {
+          toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        }
+      }
+
+      function closeClubModal() {
+        var modal = document.getElementById("clubModalBackdrop");
+        if (modal) {
+          modal.classList.remove("is-open");
+          modal.setAttribute("aria-hidden", "true");
+        }
+      }
+
+      function openClubModal(clubId) {
+        var club = null;
+        for (var i = 0; i < SCHOOL_DATA.clubs.length; i++) {
+          if (SCHOOL_DATA.clubs[i].id === clubId) {
+            club = SCHOOL_DATA.clubs[i];
+            break;
+          }
+        }
+        if (!club) return;
+
+        var badgesEl = document.getElementById("clubModalBadges");
+        var titleEl = document.getElementById("clubModalTitle");
+        var descEl = document.getElementById("clubModalDesc");
+        var metaEl = document.getElementById("clubModalMeta");
+        var modal = document.getElementById("clubModalBackdrop");
+
+        if (badgesEl) {
+          var badgeClass = club.category === "culture" ? "badge badge-culture" : "badge";
+          var extra = club.abolished
+            ? '<span class="badge badge-abolished">廃部</span><span class="badge badge-abolished">' + escapeHtml(club.statusBadge || "廃部") + "</span>"
+            : "";
+          badgesEl.innerHTML = '<span class="' + badgeClass + '">' + escapeHtml(club.categoryLabel) + "</span>" + extra;
+        }
+        if (titleEl) titleEl.textContent = club.name;
+        if (descEl) descEl.textContent = club.detail || club.summary;
+        if (metaEl) {
+          metaEl.innerHTML =
+            "<span>" + escapeHtml(club.days) + "</span>" +
+            "<span>" + escapeHtml(club.location) + "</span>";
+        }
+        if (modal) {
+          modal.classList.add("is-open");
+          modal.setAttribute("aria-hidden", "false");
+        }
+      }
+
+      function navigateTo(route) {
+        var target = VALID_ROUTES.indexOf(route) !== -1 ? route : "clubs";
+        var sections = document.querySelectorAll(".page-section");
+        for (var i = 0; i < sections.length; i++) {
+          sections[i].classList.toggle("is-active", sections[i].id === "page-" + target);
+        }
+
+        var navButtons = document.querySelectorAll(".desktop-nav button[data-route], .drawer-list button[data-route]");
+        for (var j = 0; j < navButtons.length; j++) {
+          navButtons[j].classList.toggle("is-active", navButtons[j].getAttribute("data-route") === target);
+        }
+
+        closeClubModal();
+        setDrawerOpen(false);
+        try {
+          window.scrollTo({ top: 0, behavior: "auto" });
+        } catch (err) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      function applyFilter(filterKey) {
+        var pills = document.querySelectorAll("[data-filter]");
+        for (var i = 0; i < pills.length; i++) {
+          pills[i].classList.toggle("is-active", pills[i].getAttribute("data-filter") === filterKey);
+        }
+        var groups = document.querySelectorAll(".club-group");
+        for (var j = 0; j < groups.length; j++) {
+          var cat = groups[j].getAttribute("data-category");
+          groups[j].classList.toggle("is-hidden", filterKey !== "all" && cat !== filterKey);
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        try {
+          var target = e.target;
+          if (!target || !target.closest) return;
+
+          if (target.closest("#menuToggle")) {
+            var panel = document.getElementById("drawerPanel");
+            setDrawerOpen(!(panel && panel.classList.contains("is-open")));
+            return;
+          }
+
+          if (target.closest("#drawerClose") || target.closest("#drawerBackdrop")) {
+            setDrawerOpen(false);
+            return;
+          }
+
+          if (target.closest("#clubModalClose") || target.closest("#clubModalCloseBtn") || target.id === "clubModalBackdrop") {
+            closeClubModal();
+            return;
+          }
+
+          var clubCard = target.closest("[data-club-id]");
+          if (clubCard) {
+            openClubModal(clubCard.getAttribute("data-club-id"));
+            return;
+          }
+
+          var routeBtn = target.closest("[data-route]");
+          if (routeBtn) {
+            navigateTo(routeBtn.getAttribute("data-route"));
+            return;
+          }
+
+          var filterBtn = target.closest("[data-filter]");
+          if (filterBtn) {
+            applyFilter(filterBtn.getAttribute("data-filter"));
+          }
+        } catch (clickErr) {}
+      });
+    } catch (navErr) {}
+
+    /* ========================================================================
+     * 2. SCHOOL_DATA の DOM 反映
+     * ======================================================================== */
+    try {
+      var headerCorp = document.getElementById("headerCorpName");
+      var headerSchool = document.getElementById("headerSchoolName");
+      var heroCorp = document.getElementById("heroCorpName");
+      var heroTitle = document.getElementById("title-home");
+      var footerSchool = document.getElementById("footerSchoolName");
+      var footerCopy = document.getElementById("footerCopy");
+      var footerContact = document.getElementById("footerContactInfo");
+
+      if (headerCorp) headerCorp.textContent = SCHOOL_DATA.corpName;
+      if (heroCorp) heroCorp.textContent = SCHOOL_DATA.corpName;
+      if (headerSchool) headerSchool.textContent = SCHOOL_DATA.schoolName;
+      if (heroTitle) heroTitle.textContent = SCHOOL_DATA.schoolName;
+      if (footerSchool) footerSchool.textContent = SCHOOL_DATA.schoolName;
+      if (footerCopy) footerCopy.textContent = SCHOOL_DATA.copyright;
+
+      if (footerContact && SCHOOL_DATA.access) {
+        footerContact.innerHTML =
+          escapeHtml(SCHOOL_DATA.access.address) + "<br>" +
+          "TEL：" + escapeHtml(SCHOOL_DATA.access.tel) + "（事務室受付：" + escapeHtml(SCHOOL_DATA.access.hours) + "）";
+      }
+
+      // お知らせ
+      var noticeList = document.getElementById("noticeList");
+      if (noticeList && Array.isArray(SCHOOL_DATA.notices)) {
+        noticeList.innerHTML = SCHOOL_DATA.notices.map(function (item) {
+          return (
+            '<div class="notice-row">' +
+              '<div class="notice-meta">' +
+                '<span class="notice-date">' + escapeHtml(item.date) + "</span>" +
+                '<span class="notice-tag">' + escapeHtml(item.tag) + "</span>" +
+              "</div>" +
+              '<span class="notice-text">' + escapeHtml(item.text) + "</span>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      // 部活動カード
+      function renderClubCards(containerId, category) {
+        var el = document.getElementById(containerId);
+        if (!el || !Array.isArray(SCHOOL_DATA.clubs)) return;
+        var filtered = SCHOOL_DATA.clubs.filter(function (c) {
+          return c.category === category;
+        });
+        el.innerHTML = filtered.map(function (c) {
+          var badgeClass = c.category === "culture" ? "badge badge-culture" : "badge";
+          var abolishedBadge = c.abolished
+            ? '<span class="badge badge-abolished">廃部</span><span class="badge badge-abolished">' + escapeHtml(c.statusBadge || "廃部") + "</span>"
+            : "";
+          return (
+            '<button type="button" class="club-card' + (c.abolished ? " is-abolished" : "") + '" data-club-id="' + escapeHtml(c.id) + '">' +
+              "<div>" +
+                '<div class="club-card-top">' +
+                  '<span class="' + badgeClass + '">' + escapeHtml(c.categoryLabel) + "</span>" +
+                  abolishedBadge +
+                "</div>" +
+                '<h3 class="club-name">' + escapeHtml(c.name) + "</h3>" +
+                '<p class="club-summary">' + escapeHtml(c.summary) + "</p>" +
+              "</div>" +
+              '<div class="club-meta">' +
+                "<span>" + escapeHtml(c.days) + "</span>" +
+                "<span>" + escapeHtml(c.location) + "</span>" +
+              "</div>" +
+              '<span class="club-detail-hint">詳細を見る ›</span>' +
+            "</button>"
+          );
+        }).join("");
+      }
+      renderClubCards("sportsClubGrid", "sports");
+      renderClubCards("cultureClubGrid", "culture");
+
+      // アクセス
+      var accessList = document.getElementById("accessList");
+      if (accessList && SCHOOL_DATA.access) {
+        accessList.innerHTML =
+          '<div class="info-row"><dt>所在地</dt><dd>' + escapeHtml(SCHOOL_DATA.access.address) + "</dd></div>" +
+          '<div class="info-row"><dt>最寄駅</dt><dd>' + escapeHtml(SCHOOL_DATA.access.station) + "</dd></div>" +
+          '<div class="info-row"><dt>バス</dt><dd>' + escapeHtml(SCHOOL_DATA.access.bus) + "</dd></div>" +
+          '<div class="info-row"><dt>受付時間</dt><dd>' + escapeHtml(SCHOOL_DATA.access.hours) + "</dd></div>";
+      }
+
+      // 校長あいさつ
+      var pRole = document.getElementById("principalRoleDisplay");
+      var pName = document.getElementById("principalNameDisplay");
+      var pKana = document.getElementById("principalKanaDisplay");
+      var pTerm = document.getElementById("principalTermDisplay");
+      if (pRole) pRole.textContent = SCHOOL_DATA.schoolName + " " + SCHOOL_DATA.principalGen + "学校長";
+      if (pName) pName.textContent = SCHOOL_DATA.principalName;
+      if (pKana) pKana.textContent = SCHOOL_DATA.principalKana;
+      if (pTerm) pTerm.textContent = SCHOOL_DATA.principalTermLabel;
+
+      // 歴代校長一覧
+      var hBody = document.getElementById("historyTableBody");
+      if (hBody && Array.isArray(SCHOOL_DATA.historyPrincipals)) {
+        hBody.innerHTML = SCHOOL_DATA.historyPrincipals.map(function (row) {
+          var isCurrent = Boolean(row.current);
+          var kanaHtml = row.kana ? '<span class="history-kana">（' + escapeHtml(row.kana) + "）</span>" : "";
+          return (
+            '<tr class="' + (isCurrent ? "is-current" : "") + '">' +
+              "<td>" + escapeHtml(row.gen) + "</td>" +
+              '<td class="history-name">' + escapeHtml(row.name) + kanaHtml + "</td>" +
+              "<td>" + escapeHtml(row.term) + "</td>" +
+              "<td>" + (isCurrent ? '<span class="badge-current">現職</span>' : "") + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      // 沿革タイムライン
+      var tList = document.getElementById("historyTimeline");
+      if (tList && Array.isArray(SCHOOL_DATA.timeline)) {
+        tList.innerHTML = SCHOOL_DATA.timeline.map(function (item) {
+          return (
+            "<li>" +
+              '<div class="timeline-year">' + escapeHtml(item.year) + "</div>" +
+              '<div class="timeline-text">' + escapeHtml(item.text) + "</div>" +
+            "</li>"
+          );
+        }).join("");
+      }
+    } catch (dataErr) {}
+
+    /* ========================================================================
+     * 3. 校長写真の表示切替（principalPhotoSrc が空文字のときは読み込みを行わない）
+     * ======================================================================== */
+    try {
+      var photoImg = document.getElementById("principalPhotoImg");
+      var photoPlaceholder = document.getElementById("principalPhotoPlaceholder");
+      if (photoImg) {
+        var src = String(SCHOOL_DATA.principalPhotoSrc || "").trim();
+        if (src) {
+          photoImg.addEventListener("load", function () {
+            photoImg.classList.remove("is-hidden");
+            if (photoPlaceholder) photoPlaceholder.style.display = "none";
+          });
+          photoImg.addEventListener("error", function () {
+            photoImg.classList.add("is-hidden");
+            if (photoPlaceholder) photoPlaceholder.style.display = "flex";
+          });
+          photoImg.alt = SCHOOL_DATA.principalGen + " 学校長 " + SCHOOL_DATA.principalName;
+          photoImg.src = src;
+        } else {
+          photoImg.classList.add("is-hidden");
+          if (photoPlaceholder) photoPlaceholder.style.display = "flex";
+        }
+      }
+    } catch (imgErr) {}
+  </script>
+</body>
+</html>
