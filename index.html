@@ -4,26 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>私立 翠ヶ丘高等学校｜部活動紹介</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 5L55 15v17c0 14.5-9.8 24.8-23 27C18.8 56.8 9 46.5 9 32V15L32 5z' fill='%231f4e3d' stroke='%23b5985b' stroke-width='3'/%3E%3Cpath d='M32 18l-11 22h22L32 18z' fill='none' stroke='%23f7f8f6' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='3.2' fill='%23b5985b'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 5L55 15v17c0 14.5-9.8 24.8-23 27C18.8 56.8 9 46.5 9 32V15L32 5z' fill='%231e4d3b' stroke='%23b69a5c' stroke-width='3'/%3E%3Cpath d='M32 18l-11 22h22L32 18z' fill='none' stroke='%23f7f8f6' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='3.2' fill='%23b69a5c'/%3E%3C/svg%3E">
   <style>
     :root {
-      --green: #1f4e3d;
-      --green-dark: #15362a;
-      --green-mid: #2a634f;
-      --green-soft: #edf4f1;
-      --gold: #b5985b;
+      --green: #1e4d3b;
+      --green-dark: #143629;
+      --green-mid: #28634d;
+      --green-soft: #eef4f1;
+      --gold: #b69a5c;
       --gold-soft: #f7f3ea;
       --text: #1f2924;
       --text-sub: #526059;
       --bg: #f6f7f5;
       --surface: #ffffff;
       --border: #d9e1dd;
-      --closed-bg: #f6eeee;
-      --closed-text: #7d2f2f;
-      --closed-border: #e0c8c8;
+      --closed-bg: #f2f3f2;
+      --closed-text: #4c5752;
+      --closed-border: #c9d0cc;
       --radius: 12px;
-      --shadow: 0 2px 10px rgba(21, 54, 42, 0.06);
-      --shadow-lg: 0 18px 40px rgba(21, 54, 42, 0.22);
+      --shadow: 0 2px 10px rgba(20, 54, 41, 0.06);
+      --shadow-lg: 0 18px 40px rgba(20, 54, 41, 0.22);
       --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
       --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", Georgia, serif;
     }
@@ -53,10 +53,6 @@
       cursor: pointer;
     }
 
-    .is-hidden {
-      display: none !important;
-    }
-
     /* Header */
     .site-header {
       position: sticky;
@@ -68,20 +64,20 @@
     }
 
     .header-inner {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 0 12px;
+      padding: 0 14px;
       height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .brand-btn {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       border: 0;
       background: transparent;
       padding: 4px 0;
@@ -91,8 +87,8 @@
     }
 
     .brand-crest {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       display: block;
       flex-shrink: 0;
     }
@@ -108,10 +104,11 @@
 
     .brand-name {
       display: block;
-      font-size: 14.5px;
+      font-family: var(--font-serif);
+      font-size: 15px;
       font-weight: 700;
       color: var(--green-dark);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       line-height: 1.25;
       white-space: nowrap;
     }
@@ -119,7 +116,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
@@ -132,13 +129,14 @@
     .nav-btn {
       border: 0;
       background: transparent;
-      padding: 10px 12px;
+      padding: 10px 14px;
       min-height: 44px;
       font-size: 14px;
       font-weight: 600;
       color: var(--text-sub);
       border-bottom: 2px solid transparent;
       white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
     .nav-btn:hover {
@@ -154,9 +152,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       min-height: 40px;
-      padding: 0 11px;
+      padding: 0 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -203,12 +201,12 @@
       background: #f9fbfa;
     }
 
-    /* Slide-down Menu Drawer */
+    /* Slide Menu Drawer */
     .menu-overlay {
       position: fixed;
       inset: 0;
       z-index: 220;
-      background: rgba(21, 54, 42, 0.48);
+      background: rgba(20, 54, 41, 0.45);
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.22s ease, visibility 0.22s ease;
@@ -269,6 +267,11 @@
       justify-content: center;
     }
 
+    .menu-close-btn:hover {
+      background: #e1e8e4;
+      color: var(--green-dark);
+    }
+
     .menu-drawer-list {
       list-style: none;
       margin: 0;
@@ -283,7 +286,7 @@
       border: 0;
       border-radius: 8px;
       background: transparent;
-      padding: 14px 14px;
+      padding: 14px;
       min-height: 48px;
       text-align: left;
       font-size: 15px;
@@ -307,20 +310,20 @@
       border-top: 1px solid var(--border);
       font-size: 12px;
       color: var(--text-sub);
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     /* Main Layout */
     .main-container {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 18px 14px 56px;
+      padding: 20px 14px 60px;
       min-height: calc(100vh - 260px);
     }
 
     .view {
       display: none;
-      animation: fadeIn 0.22s ease;
+      animation: fadeIn 0.18s ease;
     }
 
     .view.is-active {
@@ -328,15 +331,15 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 18px;
+      padding: 22px 18px;
       box-shadow: var(--shadow);
     }
 
@@ -348,7 +351,7 @@
       background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 68%, var(--green-mid) 100%);
       color: #ffffff;
       border-radius: var(--radius);
-      padding: 24px 18px;
+      padding: 26px 20px;
       box-shadow: var(--shadow);
       border-bottom: 3px solid var(--gold);
     }
@@ -357,39 +360,42 @@
       margin: 0 0 6px;
       font-size: 11px;
       letter-spacing: 0.14em;
-      color: #e6d7b7;
+      color: #e7d8b8;
       font-weight: 600;
     }
 
     .page-title {
       margin: 0 0 8px;
-      font-size: 22px;
+      font-family: var(--font-serif);
+      font-size: 24px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       line-height: 1.35;
     }
 
     .page-title-plain {
-      margin: 0 0 10px;
-      font-size: 22px;
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 23px;
       font-weight: 700;
       color: var(--green-dark);
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       line-height: 1.35;
     }
 
     .page-lead {
       margin: 0;
       font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
       line-height: 1.7;
     }
 
     .section-title {
-      margin: 26px 0 12px;
+      margin: 28px 0 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
-      font-size: 17px;
+      font-family: var(--font-serif);
+      font-size: 18px;
       font-weight: 700;
       color: var(--green-dark);
       display: flex;
@@ -402,7 +408,7 @@
       width: 4px;
       height: 18px;
       border-radius: 2px;
-      background: var(--green);
+      background: var(--gold);
       display: inline-block;
       flex-shrink: 0;
     }
@@ -446,27 +452,21 @@
     }
 
     .club-card {
-      width: 100%;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--surface);
       padding: 18px;
-      text-align: left;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .club-card:hover {
-      border-color: var(--green);
-      transform: translateY(-1px);
+      gap: 14px;
+      cursor: default;
     }
 
     .club-card.is-closed {
-      background: #f8f5f5;
-      border-color: #dec9c9;
+      background: var(--closed-bg);
+      border-color: var(--closed-border);
     }
 
     .badge-row {
@@ -489,37 +489,42 @@
     }
 
     .badge-sports {
-      background: #edf3f0;
+      background: #e9f2ee;
       color: var(--green-dark);
     }
 
     .badge-culture {
       background: var(--gold-soft);
-      color: #7c6432;
+      color: #775f2f;
     }
 
     .badge-closed {
-      background: var(--closed-bg);
+      background: #e2e5e3;
       color: var(--closed-text);
-      border: 1px solid var(--closed-border);
+      border: 1px solid #c2c9c5;
     }
 
     .club-name {
-      margin: 0 0 6px;
-      font-size: 17px;
+      margin: 0 0 8px;
+      font-size: 17.5px;
       font-weight: 700;
       color: var(--green-dark);
+      line-height: 1.35;
     }
 
     .club-card.is-closed .club-name {
-      color: #554848;
+      color: #3f4a45;
     }
 
-    .club-summary {
-      margin: 0 0 12px;
-      font-size: 13.5px;
-      color: var(--text-sub);
-      line-height: 1.65;
+    .club-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .club-card.is-closed .club-desc {
+      color: #3e4743;
     }
 
     .club-meta {
@@ -529,72 +534,75 @@
       color: var(--text-sub);
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 4px;
     }
 
-    .club-card-foot {
-      margin-top: 10px;
+    .club-meta-row {
       display: flex;
-      justify-content: flex-end;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--green);
+      gap: 6px;
+      line-height: 1.5;
     }
 
-    .club-card.is-closed .club-card-foot {
+    .club-meta-label {
+      font-weight: 700;
+      color: var(--green-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .club-card.is-closed .club-meta-label {
       color: var(--closed-text);
     }
 
     /* Home View */
     .hero {
       border-radius: var(--radius);
-      background: linear-gradient(145deg, var(--green-dark) 0%, var(--green) 60%, #2a5d4b 100%);
+      background: linear-gradient(145deg, var(--green-dark) 0%, var(--green) 58%, #29614c 100%);
       color: #ffffff;
-      padding: 36px 18px 34px;
-      text-align: center;
+      padding: 34px 20px;
       box-shadow: var(--shadow);
       border-bottom: 3px solid var(--gold);
-    }
-
-    .hero-crest {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 14px;
-      display: block;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
     }
 
     .hero-kicker {
       margin: 0 0 8px;
       font-size: 11.5px;
       letter-spacing: 0.14em;
-      color: #e6d7b7;
+      color: #e7d8b8;
+      font-weight: 600;
     }
 
     .hero-title {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-family: var(--font-serif);
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      line-height: 1.3;
-    }
-
-    .hero-motto {
-      display: inline-block;
-      margin: 0 0 16px;
-      padding: 5px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(181, 152, 91, 0.8);
-      background: rgba(255, 255, 255, 0.08);
-      font-size: 13px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
+      line-height: 1.45;
     }
 
     .hero-desc {
-      margin: 0 auto;
-      max-width: 560px;
+      margin: 0;
       font-size: 14px;
       color: rgba(255, 255, 255, 0.92);
+      line-height: 1.8;
+    }
+
+    .hero-visual {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
     }
 
     .news-list {
@@ -626,7 +634,7 @@
     .news-date {
       color: var(--text-sub);
       font-variant-numeric: tabular-nums;
-      min-width: 64px;
+      min-width: 82px;
     }
 
     .news-tag {
@@ -713,7 +721,6 @@
     .info-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 4px;
       font-size: 14px;
     }
 
@@ -731,7 +738,7 @@
     }
 
     .info-table th {
-      width: 92px;
+      width: 104px;
       color: var(--green-dark);
       font-weight: 700;
       white-space: nowrap;
@@ -765,7 +772,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 16px;
+      gap: 18px;
       margin-top: 14px;
       padding: 24px 18px;
       background: #f9fbfa;
@@ -774,11 +781,11 @@
     }
 
     .portrait-frame {
-      width: 158px;
-      height: 196px;
-      border-radius: 12px;
-      border: 1px solid #cad4cf;
-      background: #eef2f0;
+      width: 160px;
+      height: 200px;
+      border-radius: 10px;
+      border: 1px solid #cbd3cf;
+      background: #ecefee;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -786,21 +793,20 @@
       gap: 10px;
       padding: 12px;
       flex-shrink: 0;
-      color: var(--text-sub);
     }
 
     .portrait-label {
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--green-dark);
-      letter-spacing: 0.08em;
+      color: #5b6661;
+      letter-spacing: 0.1em;
     }
 
     .principal-meta-block {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     .principal-role {
@@ -818,7 +824,7 @@
     .principal-name {
       margin: 6px 0 0;
       font-family: var(--font-serif);
-      font-size: 30px;
+      font-size: 31px;
       font-weight: 700;
       color: var(--green-dark);
       letter-spacing: 0.12em;
@@ -835,20 +841,20 @@
 
     .principal-term {
       margin: 6px 0 0;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--green);
     }
 
     .greeting-body {
-      margin-top: 22px;
+      margin-top: 24px;
       font-size: 15px;
       line-height: 1.95;
       color: var(--text);
     }
 
     .greeting-body p {
-      margin: 0 0 14px;
+      margin: 0 0 16px;
     }
 
     .greeting-body p:last-child {
@@ -856,7 +862,7 @@
     }
 
     .history-cta-wrap {
-      margin-top: 24px;
+      margin-top: 26px;
       padding-top: 20px;
       border-top: 1px solid var(--border);
     }
@@ -864,7 +870,7 @@
     .history-cta-btn {
       width: 100%;
       min-height: 54px;
-      padding: 14px 18px;
+      padding: 14px 20px;
       border-radius: 10px;
       border: 1px solid var(--green);
       background: var(--surface);
@@ -898,6 +904,7 @@
       color: var(--green-dark);
       font-size: 13.5px;
       font-weight: 700;
+      transition: background 0.15s ease;
     }
 
     .back-btn:hover {
@@ -907,7 +914,7 @@
     .timeline {
       list-style: none;
       margin: 16px 0 0 6px;
-      padding: 0 0 0 20px;
+      padding: 0 0 0 22px;
       border-left: 2px solid #cbd6d0;
       display: flex;
       flex-direction: column;
@@ -921,7 +928,7 @@
     .timeline li::before {
       content: "";
       position: absolute;
-      left: -26px;
+      left: -28px;
       top: 6px;
       width: 10px;
       height: 10px;
@@ -932,18 +939,17 @@
     }
 
     .timeline-year {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--green);
       font-variant-numeric: tabular-nums;
     }
 
     .timeline-text {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--text);
     }
 
-    /* Principals Table (responsive, no horizontal overflow on mobile) */
     .principals-table {
       width: 100%;
       border-collapse: collapse;
@@ -963,7 +969,7 @@
     }
 
     .principals-table td {
-      padding: 12px 12px;
+      padding: 12px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
@@ -1018,6 +1024,16 @@
       vertical-align: middle;
     }
 
+    .table-note {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .p-term-mobile {
+      display: none;
+    }
+
     @media (max-width: 639px) {
       .principals-table thead {
         display: none;
@@ -1063,118 +1079,14 @@
         margin-bottom: 4px;
         font-size: 12.5px;
       }
-    }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      background: rgba(21, 54, 42, 0.56);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.2s ease, visibility 0.2s ease;
-    }
+      .principals-table td.cell-term-desktop {
+        display: none;
+      }
 
-    .modal-backdrop.is-open {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .modal-dialog {
-      width: 100%;
-      max-width: 460px;
-      max-height: 85vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-lg);
-      padding: 22px 20px 24px;
-      transform: translateY(8px) scale(0.98);
-      transition: transform 0.2s ease;
-    }
-
-    .modal-backdrop.is-open .modal-dialog {
-      transform: translateY(0) scale(1);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .modal-title {
-      margin: 6px 0 0;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--green-dark);
-    }
-
-    .modal-close {
-      width: 40px;
-      height: 40px;
-      border: 0;
-      border-radius: 8px;
-      background: #eff2f0;
-      color: var(--text-sub);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .modal-desc {
-      margin: 0 0 14px;
-      font-size: 14.5px;
-      line-height: 1.8;
-    }
-
-    .modal-note {
-      margin: 0 0 14px;
-      padding: 11px 13px;
-      border-radius: 8px;
-      background: var(--closed-bg);
-      border: 1px solid var(--closed-border);
-      color: var(--closed-text);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.6;
-    }
-
-    .modal-meta {
-      background: #f7f9f8;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      color: var(--text-sub);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .modal-actions {
-      margin-top: 18px;
-      text-align: center;
-    }
-
-    .btn-outline {
-      min-height: 44px;
-      padding: 10px 28px;
-      border-radius: 8px;
-      border: 1px solid var(--green);
-      background: var(--surface);
-      color: var(--green-dark);
-      font-size: 14px;
-      font-weight: 700;
+      .p-term-mobile {
+        display: inline;
+      }
     }
 
     /* Footer */
@@ -1186,7 +1098,7 @@
     }
 
     .footer-inner {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
     }
 
@@ -1199,6 +1111,7 @@
 
     .footer-school {
       margin: 0;
+      font-family: var(--font-serif);
       font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -1217,7 +1130,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 20px;
+      gap: 4px 22px;
     }
 
     .footer-link {
@@ -1282,6 +1195,11 @@
         display: none;
       }
 
+      .hero {
+        grid-template-columns: 1.25fr 0.75fr;
+        padding: 40px 34px;
+      }
+
       .club-grid {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -1293,9 +1211,9 @@
     <div class="header-inner">
       <button type="button" class="brand-btn" data-nav="clubs" aria-label="私立 翠ヶ丘高等学校 部活動紹介へ">
         <svg class="brand-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M32 5L55 15v17c0 14.5-9.8 24.8-23 27C18.8 56.8 9 46.5 9 32V15L32 5z" fill="#1f4e3d" stroke="#b5985b" stroke-width="2.6"/>
+          <path d="M32 5L55 15v17c0 14.5-9.8 24.8-23 27C18.8 56.8 9 46.5 9 32V15L32 5z" fill="#1e4d3b" stroke="#b69a5c" stroke-width="2.6"/>
           <path d="M32 18l-11 22h22L32 18z" fill="none" stroke="#f7f8f6" stroke-width="2.4" stroke-linejoin="round"/>
-          <circle cx="32" cy="34" r="3" fill="#b5985b"/>
+          <circle cx="32" cy="34" r="3" fill="#b69a5c"/>
         </svg>
         <span>
           <span class="brand-sub">学校法人 翠ヶ丘学園</span>
@@ -1328,7 +1246,6 @@
     </nav>
   </header>
 
-  <!-- スライドメニュー（4項目） -->
   <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
   <aside id="menuDrawer" class="menu-drawer" role="dialog" aria-modal="true" aria-label="サイトメニュー" aria-hidden="true">
     <div class="menu-drawer-head">
@@ -1369,17 +1286,16 @@
     <div class="menu-drawer-foot">
       学校法人 翠ヶ丘学園<br>
       私立 翠ヶ丘高等学校<br>
-      TEL：045-000-1234（代表）
+      〒213-0000 神奈川県翠川市翠ヶ丘2-14-1
     </div>
   </aside>
 
   <main class="main-container">
-    <!-- 1. 部活動紹介（初期表示） -->
     <section id="view-clubs" class="view is-active" aria-labelledby="clubsHeading">
       <div class="page-header-band">
         <p class="page-eyebrow">CLUB ACTIVITIES</p>
         <h1 id="clubsHeading" class="page-title">部活動紹介</h1>
-        <p class="page-lead">本校では運動部・文化部あわせて多彩な部活動が日々活動しています。各部活動のカードをタップすると、活動日や場所、詳細をご覧いただけます。</p>
+        <p class="page-lead">本校では運動部・文化部がそれぞれの目標に向けて日々活動しています。カテゴリボタンから運動部・文化部の絞り込みができます。</p>
       </div>
 
       <div class="filter-bar" role="tablist" aria-label="部活動カテゴリ">
@@ -1391,18 +1307,42 @@
       <div class="club-grid" id="clubGrid"></div>
     </section>
 
-    <!-- 2. ホーム -->
     <section id="view-home" class="view" aria-labelledby="homeHeading">
       <div class="hero">
-        <svg class="hero-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M32 5L55 15v17c0 14.5-9.8 24.8-23 27C18.8 56.8 9 46.5 9 32V15L32 5z" fill="#15362a" stroke="#b5985b" stroke-width="2.6"/>
-          <path d="M32 18l-11 22h22L32 18z" fill="none" stroke="#f7f8f6" stroke-width="2.4" stroke-linejoin="round"/>
-          <circle cx="32" cy="34" r="3" fill="#b5985b"/>
-        </svg>
-        <p class="hero-kicker">1977年創立｜学校法人 翠ヶ丘学園</p>
-        <h1 id="homeHeading" class="hero-title">私立 翠ヶ丘高等学校</h1>
-        <p class="hero-motto">校訓「誠実・自主・調和」</p>
-        <p class="hero-desc">緑豊かな丘の学び舎として、1977年の開校以来、一人ひとりの可能性を伸ばす教育を続けてまいりました。創立50周年の節目を迎え、さらなる充実を目指してまいります。</p>
+        <div>
+          <p class="hero-kicker">1977年創立｜学校法人 翠ヶ丘学園</p>
+          <h1 id="homeHeading" class="hero-title">自立と調和のなかで、<br>次代を拓く学び。</h1>
+          <p class="hero-desc">緑豊かな丘に広がる学び舎として、一人ひとりの知性と誠実さを育み、自ら考え歩む力を培う教育活動を推進しています。</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="220" rx="10" fill="#173e2f" stroke="rgba(182,154,92,0.5)" stroke-width="1.5"/>
+            <circle cx="300" cy="48" r="24" fill="rgba(182,154,92,0.18)"/>
+            <path d="M0 176C90 148 180 184 270 156C310 144 338 148 360 154V220H0V176Z" fill="#215340"/>
+            <rect x="64" y="96" width="166" height="82" rx="3" fill="#eef4f1"/>
+            <rect x="64" y="96" width="166" height="10" fill="#b69a5c"/>
+            <rect x="236" y="114" width="66" height="64" rx="3" fill="#d9e5df"/>
+            <rect x="236" y="114" width="66" height="8" fill="#b69a5c"/>
+            <g fill="#1e4d3b" opacity="0.72">
+              <rect x="82" y="118" width="18" height="16" rx="1"/>
+              <rect x="110" y="118" width="18" height="16" rx="1"/>
+              <rect x="138" y="118" width="18" height="16" rx="1"/>
+              <rect x="166" y="118" width="18" height="16" rx="1"/>
+              <rect x="194" y="118" width="18" height="16" rx="1"/>
+              <rect x="82" y="144" width="18" height="16" rx="1"/>
+              <rect x="110" y="144" width="18" height="16" rx="1"/>
+              <rect x="166" y="144" width="18" height="16" rx="1"/>
+              <rect x="194" y="144" width="18" height="16" rx="1"/>
+              <rect x="250" y="132" width="14" height="14" rx="1"/>
+              <rect x="274" y="132" width="14" height="14" rx="1"/>
+            </g>
+            <rect x="138" y="146" width="18" height="32" fill="#143629"/>
+            <circle cx="44" cy="154" r="18" fill="#2c6a52"/>
+            <circle cx="318" cy="158" r="15" fill="#2c6a52"/>
+            <rect x="42" y="170" width="4" height="14" fill="#123025"/>
+            <rect x="316" y="171" width="4" height="13" fill="#123025"/>
+          </svg>
+        </div>
       </div>
 
       <h2 class="section-title">お知らせ</h2>
@@ -1414,7 +1354,7 @@
           <div>
             <p class="quick-card-eyebrow">SCHOOL GUIDE</p>
             <h3 class="quick-card-title">校長あいさつ →</h3>
-            <p class="quick-card-desc">本校の教育方針とごあいさつをご覧いただけます。</p>
+            <p class="quick-card-desc">本校の建学の精神と教育方針、ごあいさつを掲載しています。</p>
           </div>
           <span class="quick-arrow" aria-hidden="true">›</span>
         </button>
@@ -1422,7 +1362,7 @@
         <button type="button" class="quick-card" data-nav="clubs">
           <div>
             <h3 class="quick-card-title">部活動紹介</h3>
-            <p class="quick-card-desc">運動部・文化部の活動内容と活動予定</p>
+            <p class="quick-card-desc">運動部・文化部の活動内容と活動スケジュール</p>
           </div>
           <span class="quick-arrow" aria-hidden="true">›</span>
         </button>
@@ -1430,14 +1370,13 @@
         <button type="button" class="quick-card" data-nav="access">
           <div>
             <h3 class="quick-card-title">アクセス</h3>
-            <p class="quick-card-desc">所在地・最寄り駅・周辺案内マップ</p>
+            <p class="quick-card-desc">所在地・最寄り駅・バス案内・周辺マップ</p>
           </div>
           <span class="quick-arrow" aria-hidden="true">›</span>
         </button>
       </div>
     </section>
 
-    <!-- 3. アクセス -->
     <section id="view-access" class="view" aria-labelledby="accessHeading">
       <div class="page-header-band">
         <p class="page-eyebrow">ACCESS</p>
@@ -1457,6 +1396,10 @@
               <td id="accessStation"></td>
             </tr>
             <tr>
+              <th>路線バス</th>
+              <td id="accessBus"></td>
+            </tr>
+            <tr>
               <th>電話番号</th>
               <td id="accessTel"></td>
             </tr>
@@ -1469,47 +1412,48 @@
       </div>
 
       <div class="map-card">
-        <svg viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="私立 翠ヶ丘高等学校 周辺案内マップ">
-          <rect width="520" height="260" rx="8" fill="#f4f6f4" stroke="#d9e1dd"/>
-          <rect x="24" y="24" width="120" height="84" rx="10" fill="#e5eee9"/>
-          <text x="84" y="70" text-anchor="middle" fill="#3b5e50" font-size="11.5" font-weight="600">翠ヶ丘公園</text>
-          <path d="M0 226C110 210 230 242 360 224C420 215 470 218 520 222" stroke="#bfd3d8" stroke-width="14"/>
-          <path d="M0 176H520" stroke="#d4dcd8" stroke-width="16"/>
-          <path d="M168 0V260" stroke="#d4dcd8" stroke-width="12"/>
-          <path d="M350 0V176" stroke="#e2e8e5" stroke-width="10"/>
-          <rect x="26" y="148" width="112" height="56" rx="8" fill="#ffffff" stroke="#1f4e3d" stroke-width="2.2"/>
-          <text x="82" y="172" text-anchor="middle" fill="#15362a" font-size="13" font-weight="700">緑ヶ丘駅</text>
-          <text x="82" y="190" text-anchor="middle" fill="#526059" font-size="10.5">東口より徒歩12分</text>
-          <rect x="200" y="26" width="292" height="126" rx="10" fill="#e9f2ee" stroke="#1f4e3d" stroke-width="2.2"/>
-          <rect x="220" y="44" width="138" height="46" rx="5" fill="#1f4e3d"/>
-          <text x="289" y="71" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">校舎（本館・新棟）</text>
-          <rect x="378" y="44" width="94" height="52" rx="5" fill="#2a634f"/>
-          <text x="425" y="74" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">体育館</text>
-          <rect x="292" y="102" width="180" height="34" rx="5" fill="#d8e6df"/>
-          <text x="382" y="123" text-anchor="middle" fill="#1f4e3d" font-size="10.5" font-weight="600">グラウンド</text>
-          <rect x="224" y="146" width="54" height="12" rx="2" fill="#b5985b"/>
-          <text x="251" y="138" text-anchor="middle" fill="#15362a" font-size="10.5" font-weight="700">正門</text>
-          <path d="M138 176H251V158" stroke="#1f4e3d" stroke-width="2.6" stroke-dasharray="6 4"/>
-          <g transform="translate(486, 20)">
+        <svg viewBox="0 0 540 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="私立 翠ヶ丘高等学校 周辺アクセスマップ">
+          <rect width="540" height="270" rx="8" fill="#f4f6f4" stroke="#d9e1dd"/>
+          <path d="M0 190H540" stroke="#d3dcd7" stroke-width="18"/>
+          <path d="M180 0V270" stroke="#d3dcd7" stroke-width="14"/>
+          <path d="M368 0V190" stroke="#e2e8e5" stroke-width="10"/>
+          <text x="86" y="194" text-anchor="middle" fill="#4f5e57" font-size="10.5" font-weight="600">中央大通り</text>
+          <circle cx="180" cy="190" r="9" fill="#f4f6f4" stroke="#9eb0a7" stroke-width="2"/>
+          <text x="180" y="218" text-anchor="middle" fill="#4f5e57" font-size="10" font-weight="600">翠ヶ丘二丁目交差点</text>
+          <rect x="24" y="156" width="112" height="58" rx="8" fill="#ffffff" stroke="#1e4d3b" stroke-width="2.2"/>
+          <text x="80" y="181" text-anchor="middle" fill="#143629" font-size="13" font-weight="700">翠ヶ丘駅</text>
+          <text x="80" y="199" text-anchor="middle" fill="#526059" font-size="10.5">北口より徒歩12分</text>
+          <rect x="216" y="148" width="90" height="26" rx="5" fill="#ffffff" stroke="#b69a5c" stroke-width="1.8"/>
+          <text x="261" y="165" text-anchor="middle" fill="#5e4b22" font-size="10" font-weight="700">バス停：高校前</text>
+          <rect x="214" y="26" width="296" height="114" rx="10" fill="#e9f2ee" stroke="#1e4d3b" stroke-width="2.2"/>
+          <text x="362" y="80" text-anchor="middle" fill="#143629" font-size="15" font-weight="700">私立 翠ヶ丘高等学校</text>
+          <text x="362" y="100" text-anchor="middle" fill="#3b5e50" font-size="11">校舎・体育館・グラウンド</text>
+          <rect x="236" y="134" width="52" height="11" rx="2" fill="#b69a5c"/>
+          <text x="262" y="126" text-anchor="middle" fill="#143629" font-size="10.5" font-weight="700">正門</text>
+          <path d="M136 185H180V145H236" stroke="#1e4d3b" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <g transform="translate(508, 26)">
             <circle cx="0" cy="0" r="12" fill="#ffffff" stroke="#d9e1dd"/>
-            <path d="M0 -7L4 5H-4L0 -7z" fill="#1f4e3d"/>
+            <path d="M0 -7L4 5H-4L0 -7z" fill="#1e4d3b"/>
             <text x="0" y="21" text-anchor="middle" fill="#526059" font-size="9" font-weight="700">N</text>
           </g>
         </svg>
-        <p class="map-caption">※ 縮尺は概略です。ご来校の際は正門よりお入りください。</p>
+        <p class="map-caption">※ 地図は概略です。ご来校の際は正門より事務室へお越しください。</p>
       </div>
     </section>
 
-    <!-- 4. 校長あいさつ -->
     <section id="view-principal" class="view" aria-labelledby="principalHeading">
       <div class="card">
         <h1 id="principalHeading" class="page-title-plain">校長あいさつ</h1>
 
         <div class="principal-profile">
-          <div class="portrait-frame" aria-label="校長写真 準備中">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"/>
-              <path d="M4 20c0-4.2 3.6-7 8-7s8 2.8 8 7"/>
+          <div class="portrait-frame" role="img" aria-label="写真準備中">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#85918b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <line x1="3" y1="16" x2="9" y2="10"/>
+              <line x1="9" y1="10" x2="14" y2="15"/>
+              <line x1="14" y1="15" x2="17" y2="12"/>
+              <line x1="17" y1="12" x2="21" y2="16"/>
+              <circle cx="8" cy="8.5" r="1.2"/>
             </svg>
             <span class="portrait-label">写真準備中</span>
           </div>
@@ -1533,7 +1477,6 @@
       </div>
     </section>
 
-    <!-- 5. 沿革・歴代校長 -->
     <section id="view-history" class="view" aria-labelledby="historyHeading">
       <button type="button" class="back-btn" data-nav="principal">
         <span aria-hidden="true">←</span>
@@ -1543,7 +1486,7 @@
       <div class="card">
         <h1 id="historyHeading" class="page-title-plain">沿革・歴代校長</h1>
 
-        <h2 class="section-title" style="margin-top: 16px;">学園の沿革</h2>
+        <h2 class="section-title" style="margin-top: 16px;">沿革</h2>
         <ol class="timeline" id="historyTimeline"></ol>
       </div>
 
@@ -1559,45 +1502,22 @@
           </thead>
           <tbody id="principalsTableBody"></tbody>
         </table>
+        <p class="table-note">※就任順に記載しています。</p>
       </div>
     </section>
   </main>
-
-  <!-- 部活動詳細モーダル -->
-  <div id="clubModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalClubName" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <div class="badge-row" id="modalClubBadges" style="margin-bottom: 0;"></div>
-          <h2 id="modalClubName" class="modal-title"></h2>
-        </div>
-        <button type="button" class="modal-close" id="modalCloseIcon" aria-label="閉じる">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="6" y1="6" x2="18" y2="18"/>
-            <line x1="18" y1="6" x2="6" y2="18"/>
-          </svg>
-        </button>
-      </div>
-      <p id="modalClubDesc" class="modal-desc"></p>
-      <p id="modalClubNote" class="modal-note is-hidden"></p>
-      <div id="modalClubMeta" class="modal-meta"></div>
-      <div class="modal-actions">
-        <button type="button" class="btn-outline" id="modalCloseBtn">閉じる</button>
-      </div>
-    </div>
-  </div>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <svg class="brand-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M32 5L55 15v17c0 14.5-9.8 24.8-23 27C18.8 56.8 9 46.5 9 32V15L32 5z" fill="#1f4e3d" stroke="#b5985b" stroke-width="2.6"/>
+          <path d="M32 5L55 15v17c0 14.5-9.8 24.8-23 27C18.8 56.8 9 46.5 9 32V15L32 5z" fill="#1e4d3b" stroke="#b69a5c" stroke-width="2.6"/>
           <path d="M32 18l-11 22h22L32 18z" fill="none" stroke="#f7f8f6" stroke-width="2.4" stroke-linejoin="round"/>
-          <circle cx="32" cy="34" r="3" fill="#b5985b"/>
+          <circle cx="32" cy="34" r="3" fill="#b69a5c"/>
         </svg>
         <p class="footer-school">私立 翠ヶ丘高等学校</p>
       </div>
-      <p class="footer-address">〒214-0000 神奈川県川崎市緑ヶ丘2丁目14番地8号 ／ TEL：045-000-1234（代表）</p>
+      <p class="footer-address">〒213-0000 神奈川県翠川市翠ヶ丘2-14-1 ／ TEL：045-000-1234（代表）</p>
       <div class="footer-nav" aria-label="フッターナビゲーション">
         <button type="button" class="footer-link" data-nav="home">ホーム</button>
         <button type="button" class="footer-link" data-nav="clubs">部活動紹介</button>
@@ -1610,29 +1530,29 @@
 
   <script>
     const SCHOOL_DATA = {
-      schoolName: "私立 翠ヶ丘高等学校",
       access: {
-        address: "〒214-0000 神奈川県川崎市緑ヶ丘2丁目14番地8号",
-        station: "「緑ヶ丘駅」東口より徒歩12分",
+        address: "〒213-0000 神奈川県翠川市翠ヶ丘2-14-1",
+        station: "翠ヶ丘駅 北口より徒歩12分",
+        bus: "翠ヶ丘駅 北口2番のりばより市営バス「高校前」下車 徒歩1分",
         tel: "045-000-1234（代表）",
         hours: "平日 8:30〜16:30（土日祝・学校閉鎖日を除く）"
       },
       news: [
-        { date: "10月18日", tag: "入試", text: "秋の学校説明会・個別相談会のお知らせ" },
-        { date: "9月26日", tag: "行事", text: "体育祭開催のお知らせと保護者観覧について" },
-        { date: "9月4日", tag: "校内", text: "図書棟の放課後開館時間についてのご案内" },
-        { date: "7月17日", tag: "連絡", text: "夏季休業期間中の事務室窓口受付について" }
+        { date: "2026年11月20日", tag: "行事", text: "後期定期考査および冬季休業期間のご案内" },
+        { date: "2026年10月12日", tag: "説明会", text: "秋の学校見学会・個別相談会を開催いたします" },
+        { date: "2026年9月18日", tag: "行事", text: "文化祭「翠ヶ丘祭」一般公開のお知らせ" },
+        { date: "2026年7月15日", tag: "連絡", text: "夏季休業期間中の事務室窓口受付について" }
       ],
       principal: {
         role: "第6代 学校長",
         name: "桐生 和典",
         kana: "きりゅう かずのり",
-        term: "2027年〜",
+        term: "任期：2027年〜",
         paragraphs: [
-          "私立 翠ヶ丘高等学校のホームページをご覧いただき、誠にありがとうございます。",
-          "本校は1977年の創立以来、約半世紀にわたり、緑豊かな環境の中で校訓「誠実・自主・調和」のもと、生徒一人ひとりの可能性を伸ばす教育を続けてまいりました。",
-          "変化の大きい時代にあっても、確かな基礎学力と他人を思いやる誠実さ、そして仲間と調和しながら課題を乗り越える力は、社会に出たときの揺るぎない土台になります。日々の授業や行事、部活動のひとつひとつを大切にし、生徒が安心して挑戦できるよう教職員一丸となって支援しております。",
-          "保護者の皆さま、地域の皆さま、卒業生の皆さまには、今後とも変わらぬご理解とご協力を賜りますよう、心よりお願い申し上げます。"
+          "私立 翠ヶ丘高等学校の公式Webサイトをご覧いただき、誠にありがとうございます。",
+          "本校は1977年の創立以来、建学の精神「自立と調和」のもと、緑豊かな環境の中で確かな基礎学力と豊かな人間性を育む教育に取り組んでまいりました。",
+          "予測の難しいこれからの時代においては、自ら問いを立てて学ぶ探究心と、他者を尊重し協働する協調性の両方が求められます。授業や学校行事、部活動のすべてを通じて、生徒一人ひとりが自分の可能性を広げられるよう教職員一丸となって支援しております。",
+          "保護者の皆さま、地域の皆さま、卒業生の皆さまには、今後とも本校の教育活動への温かいご理解とご協力を賜りますよう、心よりお願い申し上げます。"
         ]
       },
       clubs: [
@@ -1641,11 +1561,21 @@
           type: "sports",
           category: "運動部",
           name: "硬式野球部",
-          summary: "基本練習とチームワークを重んじ、公式戦での勝利を目指して活動しています。",
-          detail: "キャッチボールや守備・打撃の基礎を丁寧に積み重ね、仲間と声を掛け合いながら日々の練習に励んでいます。礼儀や整理整頓も大切にする部活動です。",
+          description: "基礎練習とチームワークを大切にし、公式戦での勝利を目指して日々練習に励んでいます。",
           days: "火〜日（月曜休養）",
+          location: "第1グラウンド",
+          status: "活動中",
+          isClosed: false
+        },
+        {
+          id: "soccer",
+          type: "sports",
+          category: "運動部",
+          name: "サッカー部",
+          description: "ボールコントロールや連携プレーを磨きながら、県大会上位進出を目標に活動しています。",
+          days: "月・火・木・金・土",
           location: "グラウンド",
-          members: "38名",
+          status: "活動中",
           isClosed: false
         },
         {
@@ -1653,23 +1583,21 @@
           type: "sports",
           category: "運動部",
           name: "陸上競技部",
-          summary: "短距離・長距離・跳躍・投てきなど、各自の目標記録の更新を目指します。",
-          detail: "ウォームアップやフォーム確認を重視し、種目ごとの練習メニューに取り組んでいます。自分の成長を数値で実感しやすい部活動です。",
-          days: "月・火・木・金・土",
+          description: "短距離・長距離・跳躍・投てきなど種目別に練習し、各自の自己記録更新を目指します。",
+          days: "月・水・木・金・土",
           location: "グラウンド",
-          members: "24名",
+          status: "活動中",
           isClosed: false
         },
         {
-          id: "girls-basketball",
+          id: "volleyball",
           type: "sports",
           category: "運動部",
-          name: "女子バスケットボール部",
-          summary: "粘り強いディフェンスとチームプレーをテーマに、公式戦へ向けて取り組んでいます。",
-          detail: "基礎トレーニングやドリブル・シュートの基本メニューを大切にし、明るく活気のある雰囲気の中で集中して練習しています。",
-          days: "月・水・木・金・土",
+          name: "女子バレーボール部",
+          description: "粘り強いレシーブと声を掛け合うチームプレーをモットーに、集中して取り組んでいます。",
+          days: "月・火・木・金・土",
           location: "体育館",
-          members: "21名",
+          status: "活動中",
           isClosed: false
         },
         {
@@ -1677,11 +1605,10 @@
           type: "culture",
           category: "文化部",
           name: "吹奏楽部",
-          summary: "学校行事や定期演奏会に向けて、パート練習と全体合奏に励んでいます。",
-          detail: "入学式・文化祭での演奏や地域のイベント出演など、年間を通じて幅広く活動しています。先輩のサポート体制も整っています。",
+          description: "学校行事や定期演奏会に向けて、パート練習と全体合奏を重ねています。初心者も歓迎です。",
           days: "月・火・木・金・土",
-          location: "本館 音楽室",
-          members: "35名",
+          location: "東棟 音楽室",
+          status: "活動中",
           isClosed: false
         },
         {
@@ -1689,23 +1616,21 @@
           type: "culture",
           category: "文化部",
           name: "美術部",
-          summary: "デッサンや水彩・アクリル画など、それぞれのテーマで制作に取り組んでいます。",
-          detail: "放課後の落ち着いた時間を使って自由に作品制作を行い、文化祭や地域の展示会に出品しています。",
+          description: "デッサンや油彩・アクリル画など各自のテーマで制作し、翠ヶ丘祭や地域の展示会に出品しています。",
           days: "月・水・金",
-          location: "新棟 美術室",
-          members: "19名",
+          location: "東棟 美術室",
+          status: "活動中",
           isClosed: false
         },
         {
-          id: "photo",
+          id: "light-music",
           type: "culture",
           category: "文化部",
-          name: "写真部",
-          summary: "学校行事の記録撮影や校外撮影会を行い、文化祭で作品展示をしています。",
-          detail: "一眼カメラからスマートフォンまで撮影機材は自由です。構図や光の捉え方を学びながら、日々の風景を切り取っています。",
-          days: "水・金",
-          location: "本館 視聴覚室",
-          members: "14名",
+          name: "軽音楽部",
+          description: "バンドごとに楽曲練習を行い、校内ライブや翠ヶ丘祭のステージ発表に向けて活動しています。",
+          days: "火・木・金",
+          location: "部室棟 防音室",
+          status: "活動中",
           isClosed: false
         },
         {
@@ -1713,23 +1638,10 @@
           type: "culture",
           category: "文化部",
           name: "文芸部",
-          summary: "小説・詩・エッセイなどの創作と合評会を行い、年2回の部誌を発行しています。",
-          detail: "書くことが好きな部員はもちろん、読書や感想の共有を楽しみたい部員も集まっています。和やかな雰囲気の部活動です。",
+          description: "小説や詩、エッセイの創作と合評会を中心に活動し、年2回の部誌を発行しています。",
           days: "火・金",
-          location: "図書棟 閲覧室",
-          members: "12名",
-          isClosed: false
-        },
-        {
-          id: "broadcast",
-          type: "culture",
-          category: "文化部",
-          name: "放送部",
-          summary: "お昼の校内放送や体育祭・文化祭でのアナウンス、番組制作を担当しています。",
-          detail: "発声練習や機材操作の基礎を学びながら、学校行事を声と音で支える部活動です。",
-          days: "月・木",
-          location: "本館 放送室",
-          members: "11名",
+          location: "図書館 閲覧室",
+          status: "活動中",
           isClosed: false
         },
         {
@@ -1737,22 +1649,20 @@
           type: "culture",
           category: "文化部",
           name: "SF研究部",
-          summary: "SF作品の読書会や考察、会誌作成を行っていましたが、2025年度をもって廃部となりました。",
-          detail: "SF小説・映画の輪読や考察、会誌の発行を中心に活動していましたが、部員数の減少により2025年度をもって廃部となりました。",
-          days: "活動終了（2025年度をもって廃部）",
-          location: "旧活動場所：本館 講義室",
-          members: "—",
-          isClosed: true,
-          note: "ステータス：廃部 ／ 2025年度をもって廃部となりました。現在、活動および部員募集は行っておりません。"
+          description: "SF作品の考察のほか、「時空間移動」などをテーマにした独自の装置づくりや実験に取り組んでいました。2025年度をもって廃部。",
+          days: "2025年度をもって廃部",
+          location: "旧校舎 3階",
+          status: "2025年度をもって廃部",
+          isClosed: true
         }
       ],
       timeline: [
-        { year: "1977年", text: "学校法人 翠ヶ丘学園 設立、私立 翠ヶ丘高等学校 開校" },
-        { year: "1988年", text: "体育館 竣工" },
-        { year: "2004年", text: "図書棟リニューアル工事 完了" },
-        { year: "2018年", text: "新棟（理科室・美術室・多目的教室）竣工" },
-        { year: "2025年度", text: "SF研究部 活動終了（廃部）" },
-        { year: "2027年", text: "創立50周年、第6代 桐生 和典 校長就任" }
+        { year: "1977年", text: "私立 翠ヶ丘高等学校 創立（普通科設置）" },
+        { year: "1986年", text: "体育館・部室棟 竣工" },
+        { year: "1995年", text: "特別教室棟（理科・情報）増築" },
+        { year: "2006年", text: "創立30周年記念式典挙行、図書館リニューアル" },
+        { year: "2016年", text: "新校舎（東棟）竣工" },
+        { year: "2027年", text: "創立50周年を迎える" }
       ],
       principals: [
         { gen: "第1代", term: "1977〜1986年", name: "桐生 宗一郎", kana: "きりゅう そういちろう", current: false },
@@ -1794,22 +1704,22 @@
       grid.innerHTML = list.map(function (club) {
         const catClass = club.type === "sports" ? "badge badge-sports" : "badge badge-culture";
         const closedBadge = club.isClosed ? '<span class="badge badge-closed">廃部</span>' : "";
+        const scheduleLabel = club.isClosed ? "活動状況" : "活動曜日";
         return (
-          '<button type="button" class="club-card' + (club.isClosed ? " is-closed" : "") + '" data-club-id="' + escapeHtml(club.id) + '">' +
+          '<article class="club-card' + (club.isClosed ? " is-closed" : "") + '">' +
             "<div>" +
               '<div class="badge-row">' +
                 '<span class="' + catClass + '">' + escapeHtml(club.category) + "</span>" +
                 closedBadge +
               "</div>" +
-              '<h3 class="club-name">' + escapeHtml(club.name) + "</h3>" +
-              '<p class="club-summary">' + escapeHtml(club.summary) + "</p>" +
+              '<h2 class="club-name">' + escapeHtml(club.name) + "</h2>" +
+              '<p class="club-desc">' + escapeHtml(club.description) + "</p>" +
             "</div>" +
             '<div class="club-meta">' +
-              "<span>活動日：" + escapeHtml(club.days) + "</span>" +
-              "<span>活動場所：" + escapeHtml(club.location) + "</span>" +
+              '<div class="club-meta-row"><span class="club-meta-label">' + scheduleLabel + '：</span><span>' + escapeHtml(club.days) + "</span></div>" +
+              '<div class="club-meta-row"><span class="club-meta-label">活動場所：</span><span>' + escapeHtml(club.location) + "</span></div>" +
             "</div>" +
-            '<div class="club-card-foot">詳細を見る ›</div>' +
-          "</button>"
+          "</article>"
         );
       }).join("");
     }
@@ -1817,13 +1727,14 @@
     function renderStaticData() {
       document.getElementById("accessAddress").textContent = SCHOOL_DATA.access.address;
       document.getElementById("accessStation").textContent = SCHOOL_DATA.access.station;
+      document.getElementById("accessBus").textContent = SCHOOL_DATA.access.bus;
       document.getElementById("accessTel").textContent = SCHOOL_DATA.access.tel;
       document.getElementById("accessHours").textContent = SCHOOL_DATA.access.hours;
 
       document.getElementById("principalRole").textContent = SCHOOL_DATA.principal.role;
       document.getElementById("principalName").textContent = SCHOOL_DATA.principal.name;
       document.getElementById("principalKana").textContent = SCHOOL_DATA.principal.kana;
-      document.getElementById("principalTerm").textContent = "任期：" + SCHOOL_DATA.principal.term;
+      document.getElementById("principalTerm").textContent = SCHOOL_DATA.principal.term;
 
       document.getElementById("principalMessage").innerHTML = SCHOOL_DATA.principal.paragraphs.map(function (text) {
         return "<p>" + escapeHtml(text) + "</p>";
@@ -1854,8 +1765,8 @@
         const badge = p.current ? '<span class="badge-current">現職</span>' : "";
         return (
           '<tr class="' + (p.current ? "is-current" : "") + '">' +
-            '<td class="cell-gen-term"><span class="p-gen">' + escapeHtml(p.gen) + '</span><span class="p-term" style="display:none;">' + escapeHtml(p.term) + "</span></td>" +
-            '<td><span class="p-term">' + escapeHtml(p.term) + "</span></td>" +
+            '<td class="cell-gen-term"><span class="p-gen">' + escapeHtml(p.gen) + '</span><span class="p-term p-term-mobile">' + escapeHtml(p.term) + "</span></td>" +
+            '<td class="cell-term-desktop"><span class="p-term">' + escapeHtml(p.term) + "</span></td>" +
             '<td><span class="p-name">' + escapeHtml(p.name) + "</span>" + badge + '<span class="p-kana">' + escapeHtml(p.kana) + "</span></td>" +
           "</tr>"
         );
@@ -1884,48 +1795,6 @@
       toggleBtn.setAttribute("aria-expanded", "false");
     }
 
-    function openClubModal(clubId) {
-      const club = SCHOOL_DATA.clubs.find(function (item) {
-        return item.id === clubId;
-      });
-      if (!club) return;
-
-      const catClass = club.type === "sports" ? "badge badge-sports" : "badge badge-culture";
-      const closedBadge = club.isClosed ? '<span class="badge badge-closed">廃部</span>' : "";
-
-      document.getElementById("modalClubBadges").innerHTML =
-        '<span class="' + catClass + '">' + escapeHtml(club.category) + "</span>" +
-        closedBadge;
-
-      document.getElementById("modalClubName").textContent = club.name;
-      document.getElementById("modalClubDesc").textContent = club.detail;
-
-      const noteEl = document.getElementById("modalClubNote");
-      if (club.note) {
-        noteEl.textContent = club.note;
-        noteEl.classList.remove("is-hidden");
-      } else {
-        noteEl.textContent = "";
-        noteEl.classList.add("is-hidden");
-      }
-
-      document.getElementById("modalClubMeta").innerHTML =
-        (club.isClosed ? "<span>ステータス：廃部（2025年度をもって廃部）</span>" : "") +
-        "<span>活動日：" + escapeHtml(club.days) + "</span>" +
-        "<span>活動場所：" + escapeHtml(club.location) + "</span>" +
-        "<span>部員数：" + escapeHtml(club.members) + "</span>";
-
-      const modal = document.getElementById("clubModalBackdrop");
-      modal.classList.add("is-open");
-      modal.setAttribute("aria-hidden", "false");
-    }
-
-    function closeClubModal() {
-      const modal = document.getElementById("clubModalBackdrop");
-      modal.classList.remove("is-open");
-      modal.setAttribute("aria-hidden", "true");
-    }
-
     function switchView(viewKey) {
       const key = Object.prototype.hasOwnProperty.call(VIEW_TITLES, viewKey) ? viewKey : "clubs";
 
@@ -1939,7 +1808,6 @@
 
       document.title = VIEW_TITLES[key];
       closeMenu();
-      closeClubModal();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1963,11 +1831,6 @@
           return;
         }
 
-        if (target.closest("#modalCloseIcon") || target.closest("#modalCloseBtn") || target.id === "clubModalBackdrop") {
-          closeClubModal();
-          return;
-        }
-
         const filterBtn = target.closest("[data-filter]");
         if (filterBtn) {
           currentFilter = filterBtn.getAttribute("data-filter") || "all";
@@ -1980,12 +1843,6 @@
           return;
         }
 
-        const clubCard = target.closest("[data-club-id]");
-        if (clubCard) {
-          openClubModal(clubCard.getAttribute("data-club-id"));
-          return;
-        }
-
         const navBtn = target.closest("[data-nav]");
         if (navBtn) {
           switchView(navBtn.getAttribute("data-nav"));
@@ -1995,7 +1852,6 @@
       document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
           closeMenu();
-          closeClubModal();
         }
       });
     }
