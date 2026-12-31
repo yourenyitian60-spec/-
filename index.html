@@ -15,8 +15,8 @@
       --forest: #12372A;
       --paper: #FAF9F6;
       --white: #FFFFFF;
-      --ink: #1C2320;
-      --muted: #5A635E;
+      --ink: #1F2925;
+      --muted: #5A6560;
       --hairline: #E2E5E1;
       --surface: #F2F3F0;
     }
@@ -103,7 +103,7 @@
       transform: scaleX(1);
     }
 
-    /* 上品なエディトリアルリンクボタン */
+    /* エディトリアルリンクボタン */
     .editorial-btn {
       display: inline-flex;
       align-items: center;
@@ -119,7 +119,7 @@
       opacity: 0.8;
     }
 
-    /* 部活動トップ：文化部カテゴリーボタン（押せる） */
+    /* 部活動トップ：文化部カテゴリーボタン（操作可能） */
     .category-btn-active {
       width: 100%;
       display: flex;
@@ -129,7 +129,7 @@
       background-color: var(--white);
       padding: 2.25rem 2rem;
       min-height: 220px;
-      transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
     }
 
     .category-btn-active:hover {
@@ -146,7 +146,7 @@
       transition: transform 0.22s ease;
     }
 
-    /* 部活動トップ：運動部カテゴリーボタン（押しても反応しない静的スタイル） */
+    /* 部活動トップ：運動部カテゴリーボタン（完全に非操作・ホバー変化なし） */
     .category-btn-static {
       width: 100%;
       display: flex;
@@ -185,11 +185,11 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- 共通ヘッダー（5項目のみ） -->
+  <!-- 共通ヘッダー（5項目のみ・principalsへのリンクなし） -->
   <header class="sticky top-0 z-50 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E2E5E1]">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="flex items-center justify-between h-16 sm:h-[72px] gap-4">
-        <!-- 左：校名ロゴ -->
+        <!-- 左：校章枠＋校名ロゴ -->
         <button type="button" data-page="home" class="flex items-center gap-3 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12372A]/40">
           <span class="w-8 h-8 border border-[#12372A] flex items-center justify-center font-serif-jp text-[15px] font-semibold text-[#12372A] shrink-0">翠</span>
           <span class="font-serif-jp text-[15px] sm:text-[18px] font-semibold tracking-[0.08em] text-[#12372A] group-hover:opacity-80 transition-opacity">
@@ -197,7 +197,7 @@
           </span>
         </button>
 
-        <!-- 右：デスクトップナビゲーション（5項目） -->
+        <!-- 右：デスクトップナビゲーション -->
         <nav class="hidden md:flex items-center gap-7 lg:gap-8 text-[13px] tracking-[0.06em]" aria-label="メインナビゲーション">
           <button type="button" data-page="home" data-nav="home" class="nav-btn">ホーム</button>
           <button type="button" data-page="principal" data-nav="principal" class="nav-btn">校長あいさつ</button>
@@ -260,66 +260,48 @@
         </svg>
 
         <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 lg:py-28">
-          <p class="font-serif-jp text-xs sm:text-[13px] tracking-[0.22em] text-[#FAF9F6]/75">
-            1977 – 2027 · 創立50周年
+          <p class="font-serif-jp text-xs sm:text-[13px] tracking-[0.22em] text-[#FAF9F6]/75 uppercase">
+            FOUNDED 1977 — 50TH ANNIVERSARY
           </p>
           <h1 id="heading-home" class="mt-5 font-serif-jp text-3xl sm:text-5xl lg:text-[52px] font-semibold tracking-[0.08em] leading-[1.35]">
-            知性と品格を育み、<br class="sm:hidden">次代を拓く。
+            知性と静けさが<br class="sm:hidden">息づく学び舎
           </h1>
           <p class="mt-6 max-w-xl text-[14px] sm:text-[15px] leading-[1.95] text-[#FAF9F6]/85 tracking-[0.02em]">
-            半世紀の歩みを礎に、自ら問いを立てて探究する学びと、互いを尊重し合う穏やかな校風を大切にしています。
+            2027年、私立翠ヶ丘高等学校は創立50周年を迎えます。半世紀の歩みを礎に、自ら問いを立てて探究する学びと、互いを尊重し合う穏やかな校風を大切にしています。
           </p>
 
           <div class="mt-10 flex flex-wrap items-center gap-6 sm:gap-8">
             <button type="button" data-page="principal" class="inline-flex items-center gap-2.5 text-[13.5px] font-medium tracking-[0.08em] text-[#FAF9F6] border-b border-[#FAF9F6]/50 pb-1.5 hover:border-[#FAF9F6] hover:opacity-90 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF9F6]/50">
-              <span>学校案内を見る</span>
+              <span>校長あいさつ</span>
               <span aria-hidden="true">→</span>
             </button>
             <button type="button" data-page="clubs" class="inline-flex items-center gap-2.5 text-[13.5px] font-medium tracking-[0.08em] text-[#FAF9F6]/90 border-b border-[#FAF9F6]/30 pb-1.5 hover:text-[#FAF9F6] hover:border-[#FAF9F6] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF9F6]/50">
-              <span>部活動を見る</span>
+              <span>部活動</span>
               <span aria-hidden="true">→</span>
             </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 校訓・教育方針 -->
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-18">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 pb-12 border-b border-[#E2E5E1]">
-          <div class="md:col-span-3">
-            <p class="text-[11px] font-medium tracking-[0.2em] text-[#5A635E] uppercase">Philosophy</p>
-            <h2 class="mt-1.5 font-serif-jp text-xl font-medium tracking-[0.06em] text-[#12372A]">校訓・教育方針</h2>
-          </div>
-          <div class="md:col-span-9">
-            <p class="font-serif-jp text-lg sm:text-xl tracking-[0.14em] text-[#12372A]">
-              誠実　・　探究　・　自律
-            </p>
-            <p class="mt-3.5 text-[14.5px] leading-[1.9] text-[#5A635E] max-w-2xl">
-              基礎学力の定着と豊かな教養を土台に、日々の授業や課外活動を通じて主体的に学び、他者とともに未来を切り拓く力を育みます。
-            </p>
           </div>
         </div>
       </div>
 
       <!-- お知らせ（3件） -->
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
           <div class="md:col-span-3">
-            <p class="text-[11px] font-medium tracking-[0.2em] text-[#5A635E] uppercase">News</p>
+            <p class="text-[11px] font-medium tracking-[0.2em] text-[#5A6560] uppercase">News</p>
             <h2 class="mt-1.5 font-serif-jp text-xl font-medium tracking-[0.06em] text-[#12372A]">お知らせ</h2>
           </div>
           <ul class="md:col-span-9 border-t border-b border-[#E2E5E1] divide-y divide-[#E2E5E1]">
             <li class="py-5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8 text-[14.5px]">
-              <span class="text-xs tracking-[0.06em] text-[#5A635E] shrink-0 w-24">2027年4月</span>
-              <span class="text-[#1C2320]">創立50周年記念式典のご案内</span>
+              <span class="text-xs tracking-[0.06em] text-[#5A6560] shrink-0 w-24">2027年4月</span>
+              <span class="text-[#1F2925]">創立50周年記念式典のご案内</span>
             </li>
             <li class="py-5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8 text-[14.5px]">
-              <span class="text-xs tracking-[0.06em] text-[#5A635E] shrink-0 w-24">2027年度</span>
-              <span class="text-[#1C2320]">学校見学会・公開授業の受付について</span>
+              <span class="text-xs tracking-[0.06em] text-[#5A6560] shrink-0 w-24">2027年度</span>
+              <span class="text-[#1F2925]">学校見学会・公開授業の受付について</span>
             </li>
             <li class="py-5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8 text-[14.5px]">
-              <span class="text-xs tracking-[0.06em] text-[#5A635E] shrink-0 w-24">2027年度</span>
-              <span class="text-[#1C2320]">年間行事予定および文化祭（翠陵祭）日程のお知らせ</span>
+              <span class="text-xs tracking-[0.06em] text-[#5A6560] shrink-0 w-24">2027年度</span>
+              <span class="text-[#1F2925]">年間行事予定および文化祭（翠陵祭）日程のお知らせ</span>
             </li>
           </ul>
         </div>
@@ -332,31 +314,31 @@
     <section id="page-principal" data-page-view="principal" class="page" aria-labelledby="heading-principal">
       <div class="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
         <header class="pb-8 border-b border-[#E2E5E1]">
-          <p class="text-[11px] font-medium tracking-[0.22em] text-[#5A635E] uppercase">Message</p>
+          <p class="text-[11px] font-medium tracking-[0.22em] text-[#5A6560] uppercase">Message</p>
           <h1 id="heading-principal" class="mt-2 font-serif-jp text-2xl sm:text-4xl font-semibold tracking-[0.06em] text-[#12372A]">
             校長あいさつ
           </h1>
         </header>
 
         <div class="mt-12 sm:mt-14 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <!-- 左：写真枠（準備中） -->
+          <!-- 左：写真枠（準備中・3:4比率） -->
           <div class="md:col-span-4 flex flex-col items-center md:items-start">
             <div class="w-full max-w-[210px] aspect-[3/4] bg-[#F2F3F0] border border-[#E2E5E1] flex items-center justify-center">
-              <span class="font-serif-jp text-[15px] tracking-[0.18em] text-[#5A635E]">準備中</span>
+              <span class="font-serif-jp text-[15px] tracking-[0.18em] text-[#5A6560]">準備中</span>
             </div>
-            <p class="mt-3 text-xs tracking-[0.06em] text-[#5A635E]">第6代校長　桐生 孝之</p>
+            <p class="mt-3 text-xs tracking-[0.06em] text-[#5A6560]">第6代校長　桐生 孝之</p>
           </div>
 
           <!-- 右：肩書・氏名・あいさつ本文 -->
           <div class="md:col-span-8">
             <div class="pb-6 border-b border-[#E2E5E1]">
-              <p class="text-xs tracking-[0.08em] text-[#5A635E]">第6代校長（2027年〜）</p>
+              <p class="text-xs tracking-[0.08em] text-[#5A6560]">2027年〜</p>
               <p class="mt-1.5 font-serif-jp text-2xl font-semibold tracking-[0.08em] text-[#12372A]">
-                桐生 孝之<span class="ml-3 text-xs font-normal tracking-[0.06em] text-[#5A635E] font-sans">（きりゅう たかゆき）</span>
+                第6代校長　桐生 孝之<span class="block sm:inline sm:ml-3 mt-1 sm:mt-0 text-xs font-normal tracking-[0.06em] text-[#5A6560] font-sans">（きりゅう たかゆき）</span>
               </p>
             </div>
 
-            <div class="mt-8 space-y-6 text-[15px] leading-[2.05] text-[#1C2320] tracking-[0.02em]">
+            <div class="mt-8 space-y-6 text-[15px] leading-[2.05] text-[#1F2925] tracking-[0.02em]">
               <p>
                 私立翠ヶ丘高等学校は2027年、創立50周年という大きな節目を迎えました。半世紀にわたり本校を支えてくださった地域の皆さま、卒業生、保護者の皆さまに心より御礼申し上げます。
               </p>
@@ -386,14 +368,14 @@
     <section id="page-principals" data-page-view="principals" class="page" aria-labelledby="heading-principals">
       <div class="max-w-4xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
         <div class="mb-10">
-          <button type="button" data-page="principal" class="inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.06em] text-[#5A635E] hover:text-[#12372A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12372A]/40">
+          <button type="button" data-page="principal" class="inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.06em] text-[#5A6560] hover:text-[#12372A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12372A]/40">
             <span aria-hidden="true">←</span>
             <span>校長あいさつに戻る</span>
           </button>
         </div>
 
         <header class="pb-8 border-b border-[#12372A]/25">
-          <p class="text-[11px] font-medium tracking-[0.22em] text-[#5A635E] uppercase">Past Principals</p>
+          <p class="text-[11px] font-medium tracking-[0.22em] text-[#5A6560] uppercase">Past Principals</p>
           <h1 id="heading-principals" class="mt-2 font-serif-jp text-2xl sm:text-4xl font-semibold tracking-[0.06em] text-[#12372A]">
             歴代校長一覧
           </h1>
@@ -402,7 +384,7 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="border-b border-[#E2E5E1] text-xs font-medium tracking-[0.08em] text-[#5A635E]">
+              <tr class="border-b border-[#E2E5E1] text-xs font-medium tracking-[0.08em] text-[#5A6560]">
                 <th class="py-4 pr-4 whitespace-nowrap">代</th>
                 <th class="py-4 px-4 whitespace-nowrap">在任期間</th>
                 <th class="py-4 pl-4">氏名</th>
@@ -410,55 +392,44 @@
             </thead>
             <tbody class="divide-y divide-[#E2E5E1] text-sm">
               <tr>
-                <td class="py-5 pr-4 text-[#5A635E] whitespace-nowrap">第1代</td>
-                <td class="py-5 px-4 text-[#5A635E] whitespace-nowrap">1977年〜1986年</td>
-                <td class="py-5 pl-4">
-                  <span class="font-serif-jp text-base font-medium tracking-[0.06em] text-[#1C2320]">桐生 正一</span>
-                  <span class="block sm:inline sm:ml-2.5 text-xs text-[#5A635E]">（きりゅう しょういち）</span>
-                </td>
+                <td class="py-5 pr-4 text-[#5A6560] whitespace-nowrap">第1代</td>
+                <td class="py-5 px-4 text-[#5A6560] whitespace-nowrap">1977年〜1986年</td>
+                <td class="py-5 pl-4 font-serif-jp text-base font-medium tracking-[0.06em] text-[#1F2925]">桐生 正一</td>
               </tr>
               <tr>
-                <td class="py-5 pr-4 text-[#5A635E] whitespace-nowrap">第2代</td>
-                <td class="py-5 px-4 text-[#5A635E] whitespace-nowrap">1987年〜1996年</td>
-                <td class="py-5 pl-4">
-                  <span class="font-serif-jp text-base font-medium tracking-[0.06em] text-[#1C2320]">桐生 健太郎</span>
-                  <span class="block sm:inline sm:ml-2.5 text-xs text-[#5A635E]">（きりゅう けんたろう）</span>
-                </td>
+                <td class="py-5 pr-4 text-[#5A6560] whitespace-nowrap">第2代</td>
+                <td class="py-5 px-4 text-[#5A6560] whitespace-nowrap">1987年〜1996年</td>
+                <td class="py-5 pl-4 font-serif-jp text-base font-medium tracking-[0.06em] text-[#1F2925]">桐生 誠治</td>
               </tr>
               <tr>
-                <td class="py-5 pr-4 text-[#5A635E] whitespace-nowrap">第3代</td>
-                <td class="py-5 px-4 text-[#5A635E] whitespace-nowrap">1997年〜2006年</td>
-                <td class="py-5 pl-4">
-                  <span class="font-serif-jp text-base font-medium tracking-[0.06em] text-[#1C2320]">桐生 誠司</span>
-                  <span class="block sm:inline sm:ml-2.5 text-xs text-[#5A635E]">（きりゅう せいじ）</span>
-                </td>
+                <td class="py-5 pr-4 text-[#5A6560] whitespace-nowrap">第3代</td>
+                <td class="py-5 px-4 text-[#5A6560] whitespace-nowrap">1997年〜2006年</td>
+                <td class="py-5 pl-4 font-serif-jp text-base font-medium tracking-[0.06em] text-[#1F2925]">桐生 健太郎</td>
               </tr>
               <tr>
-                <td class="py-5 pr-4 text-[#5A635E] whitespace-nowrap">第4代</td>
-                <td class="py-5 px-4 text-[#5A635E] whitespace-nowrap">2007年〜2016年</td>
-                <td class="py-5 pl-4">
-                  <span class="font-serif-jp text-base font-medium tracking-[0.06em] text-[#1C2320]">桐生 義弘</span>
-                  <span class="block sm:inline sm:ml-2.5 text-xs text-[#5A635E]">（きりゅう よしひろ）</span>
-                </td>
+                <td class="py-5 pr-4 text-[#5A6560] whitespace-nowrap">第4代</td>
+                <td class="py-5 px-4 text-[#5A6560] whitespace-nowrap">2007年〜2016年</td>
+                <td class="py-5 pl-4 font-serif-jp text-base font-medium tracking-[0.06em] text-[#1F2925]">桐生 義雄</td>
               </tr>
               <tr>
-                <td class="py-5 pr-4 text-[#5A635E] whitespace-nowrap">第5代</td>
-                <td class="py-5 px-4 text-[#5A635E] whitespace-nowrap">2017年〜2026年</td>
-                <td class="py-5 pl-4">
-                  <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#1C2320]">桐生 和典</span>
-                  <span class="block sm:inline sm:ml-2.5 text-xs text-[#5A635E]">（きりゅう かずのり）</span>
-                </td>
+                <td class="py-5 pr-4 text-[#5A6560] whitespace-nowrap">第5代</td>
+                <td class="py-5 px-4 text-[#5A6560] whitespace-nowrap">2017年〜2026年</td>
+                <td class="py-5 pl-4 font-serif-jp text-base font-semibold tracking-[0.06em] text-[#1F2925]">桐生 和典</td>
               </tr>
               <tr class="bg-[#F2F3F0]">
                 <td class="py-5 pr-4 font-medium text-[#12372A] whitespace-nowrap">第6代</td>
-                <td class="py-5 px-4 font-medium text-[#12372A] whitespace-nowrap">2027年〜（現校長）</td>
-                <td class="py-5 pl-4">
-                  <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A]">桐生 孝之</span>
-                  <span class="block sm:inline sm:ml-2.5 text-xs text-[#12372A]">（きりゅう たかゆき）</span>
-                </td>
+                <td class="py-5 px-4 font-medium text-[#12372A] whitespace-nowrap">2027年〜2036年・現校長</td>
+                <td class="py-5 pl-4 font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A]">桐生 孝之</td>
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-[#E2E5E1]">
+          <button type="button" data-page="principal" class="inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.06em] text-[#5A6560] hover:text-[#12372A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12372A]/40">
+            <span aria-hidden="true">←</span>
+            <span>校長あいさつに戻る</span>
+          </button>
         </div>
       </div>
     </section>
@@ -469,7 +440,7 @@
     <section id="page-history" data-page-view="history" class="page" aria-labelledby="heading-history">
       <div class="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
         <header class="pb-8 border-b border-[#E2E5E1]">
-          <p class="text-[11px] font-medium tracking-[0.22em] text-[#5A635E] uppercase">History</p>
+          <p class="text-[11px] font-medium tracking-[0.22em] text-[#5A6560] uppercase">History</p>
           <h1 id="heading-history" class="mt-2 font-serif-jp text-2xl sm:text-4xl font-semibold tracking-[0.06em] text-[#12372A]">
             沿革
           </h1>
@@ -477,67 +448,65 @@
 
         <ol class="mt-10 border-t border-[#E2E5E1] divide-y divide-[#E2E5E1]">
           <li class="py-5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-10">
-            <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A] w-28 shrink-0">1977年4月</span>
-            <span class="text-sm sm:text-[15px] text-[#1C2320]">私立翠ヶ丘高等学校 開校（普通科）</span>
+            <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A] w-24 shrink-0">1977年</span>
+            <span class="text-sm sm:text-[15px] text-[#1F2925]">私立翠ヶ丘高等学校 開校</span>
           </li>
           <li class="py-5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-10">
-            <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A] w-28 shrink-0">1987年4月</span>
-            <span class="text-sm sm:text-[15px] text-[#1C2320]">創立10周年記念 新校舎・図書館落成</span>
+            <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A] w-24 shrink-0">1987年</span>
+            <span class="text-sm sm:text-[15px] text-[#1F2925]">創立10周年・新校舎竣工</span>
           </li>
           <li class="py-5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-10">
-            <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A] w-28 shrink-0">1997年4月</span>
-            <span class="text-sm sm:text-[15px] text-[#1C2320]">創立20周年記念 翠ヶ丘ホール竣工</span>
+            <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A] w-24 shrink-0">1997年</span>
+            <span class="text-sm sm:text-[15px] text-[#1F2925]">創立20周年・翠陵祭（文化祭）形式を現行へ刷新</span>
           </li>
           <li class="py-5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-10">
-            <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A] w-28 shrink-0">2005年4月</span>
-            <span class="text-sm sm:text-[15px] text-[#1C2320]">理科棟・特別教室改修</span>
+            <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A] w-24 shrink-0">2007年</span>
+            <span class="text-sm sm:text-[15px] text-[#1F2925]">創立30周年・図書室および特別教室リニューアル</span>
           </li>
           <li class="py-5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-10">
-            <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A] w-28 shrink-0">2017年4月</span>
-            <span class="text-sm sm:text-[15px] text-[#1C2320]">創立40周年記念 総合グラウンド整備</span>
+            <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A] w-24 shrink-0">2017年</span>
+            <span class="text-sm sm:text-[15px] text-[#1F2925]">創立40周年・ICT学習環境整備</span>
           </li>
           <li class="py-5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-10">
-            <span class="font-serif-jp text-base font-medium tracking-[0.06em] text-[#5A635E] w-28 shrink-0">2025年3月</span>
-            <span class="text-sm sm:text-[15px] text-[#5A635E]">SF研究部 廃部</span>
+            <span class="font-serif-jp text-base font-medium tracking-[0.06em] text-[#5A6560] w-24 shrink-0">2025年</span>
+            <span class="text-sm sm:text-[15px] text-[#5A6560]">SF研究部 廃部</span>
           </li>
           <li class="py-5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-10">
-            <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A] w-28 shrink-0">2027年4月</span>
-            <span class="text-sm sm:text-[15px] font-medium text-[#1C2320]">創立50周年記念式典 挙行</span>
+            <span class="font-serif-jp text-base font-semibold tracking-[0.06em] text-[#12372A] w-24 shrink-0">2027年</span>
+            <span class="text-sm sm:text-[15px] font-medium text-[#1F2925]">創立50周年</span>
           </li>
         </ol>
       </div>
     </section>
 
     <!-- ===================================================== -->
-    <!-- 5. 部活動 (clubs / 文化部・運動部の2択ボタンのみ)      -->
+    <!-- 5. 部活動トップ (clubs / 2択ボタン構成)                -->
     <!-- ===================================================== -->
     <section id="page-clubs" data-page-view="clubs" class="page" aria-labelledby="heading-clubs">
       <div class="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
         <header class="pb-8 border-b border-[#E2E5E1]">
-          <p class="text-[11px] font-medium tracking-[0.22em] text-[#5A635E] uppercase">Club Activities</p>
+          <p class="text-[11px] font-medium tracking-[0.22em] text-[#5A6560] uppercase">Club Activities</p>
           <h1 id="heading-clubs" class="mt-2 font-serif-jp text-2xl sm:text-4xl font-semibold tracking-[0.06em] text-[#12372A]">
             部活動
           </h1>
-          <p class="mt-4 text-sm leading-[1.85] text-[#5A635E]">
+          <p class="mt-4 text-sm leading-[1.85] text-[#5A6560]">
             日々の放課後を彩る多彩な部活動が活動しています。カテゴリーをお選びください。
           </p>
         </header>
 
         <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          <!-- 文化部ボタン（押すと文化部一覧ページへ遷移） -->
+          <!-- 文化部ボタン（押すと文化部一覧へ遷移） -->
           <button
             type="button"
             data-page="cultural-clubs"
             class="category-btn-active focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12372A]/40"
           >
             <div>
-              <p class="text-[11px] font-medium tracking-[0.2em] text-[#5A635E] uppercase">Culture</p>
+              <p class="text-[11px] font-medium tracking-[0.2em] text-[#5A6560] uppercase">Culture</p>
               <h2 class="mt-3 font-serif-jp text-2xl sm:text-3xl font-semibold tracking-[0.08em] text-[#12372A]">
                 文化部
               </h2>
-              <p class="mt-4 text-[13.5px] leading-[1.8] text-[#5A635E]">
-                音楽・美術・文芸・科学など、表現と探究に取り組む15団体（アーカイブ含む）。
-              </p>
+              <p class="mt-3 text-sm tracking-[0.04em] text-[#5A6560]">15団体</p>
             </div>
             <div class="mt-8 pt-4 border-t border-[#E2E5E1] flex items-center justify-between text-[13.5px] font-medium tracking-[0.06em] text-[#12372A]">
               <span>一覧を見る</span>
@@ -545,23 +514,22 @@
             </div>
           </button>
 
-          <!-- 運動部ボタン（見た目のみ・押しても一切反応しない） -->
+          <!-- 運動部ボタン（完全に反応しない） -->
           <button
             type="button"
             aria-disabled="true"
+            tabindex="-1"
             class="category-btn-static focus:outline-none"
           >
             <div>
-              <p class="text-[11px] font-medium tracking-[0.2em] text-[#5A635E]/80 uppercase">Sports</p>
-              <h2 class="mt-3 font-serif-jp text-2xl sm:text-3xl font-semibold tracking-[0.08em] text-[#5A635E]">
+              <p class="text-[11px] font-medium tracking-[0.2em] text-[#5A6560]/80 uppercase">Sports</p>
+              <h2 class="mt-3 font-serif-jp text-2xl sm:text-3xl font-semibold tracking-[0.08em] text-[#5A6560]">
                 運動部
               </h2>
-              <p class="mt-4 text-[13.5px] leading-[1.8] text-[#5A635E]/85">
-                球技・武道・陸上競技など、日々の鍛錬とチームワークを培う運動系部活動。
-              </p>
+              <p class="mt-3 text-sm tracking-[0.04em] text-[#5A6560]/75">日々の鍛錬とチームワークを培う運動系部活動</p>
             </div>
             <div class="mt-8 pt-4 border-t border-[#E2E5E1]">
-              <span class="text-[13px] tracking-[0.06em] text-[#5A635E]/70">運動部</span>
+              <span class="text-[13px] tracking-[0.06em] text-[#5A6560]/70">運動部</span>
             </div>
           </button>
         </div>
@@ -574,21 +542,21 @@
     <section id="page-cultural-clubs" data-page-view="cultural-clubs" class="page" aria-labelledby="heading-cultural-clubs">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
         <div class="mb-10">
-          <button type="button" data-page="clubs" class="inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.06em] text-[#5A635E] hover:text-[#12372A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12372A]/40">
+          <button type="button" data-page="clubs" class="inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.06em] text-[#5A6560] hover:text-[#12372A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12372A]/40">
             <span aria-hidden="true">←</span>
-            <span>部活動に戻る</span>
+            <span>部活動トップに戻る</span>
           </button>
         </div>
 
         <header class="pb-8 border-b border-[#E2E5E1]">
-          <p class="text-[11px] font-medium tracking-[0.22em] text-[#5A635E] uppercase">Culture Clubs</p>
+          <p class="text-[11px] font-medium tracking-[0.22em] text-[#5A6560] uppercase">Culture Clubs</p>
           <div class="mt-2 flex flex-wrap items-baseline justify-between gap-3">
             <h1 id="heading-cultural-clubs" class="font-serif-jp text-2xl sm:text-4xl font-semibold tracking-[0.06em] text-[#12372A]">
               文化部
             </h1>
-            <span class="text-xs tracking-[0.06em] text-[#5A635E]">15団体</span>
+            <span class="text-xs tracking-[0.06em] text-[#5A6560]">15団体</span>
           </div>
-          <p class="mt-4 text-sm leading-[1.85] text-[#5A635E]">
+          <p class="mt-4 text-sm leading-[1.85] text-[#5A6560]">
             各カードをタップすると、活動紹介と部長インタビューをご覧いただけます。
           </p>
         </header>
@@ -600,12 +568,12 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- 7. 文化部 部長インタビュー詳細 (club-detail)           -->
+    <!-- 7. 部長インタビュー詳細 (club-detail)                  -->
     <!-- ===================================================== -->
     <section id="page-club-detail" data-page-view="club-detail" class="page" aria-labelledby="heading-club-detail">
       <div class="max-w-4xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
         <div class="mb-10">
-          <button type="button" data-page="cultural-clubs" class="inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.06em] text-[#5A635E] hover:text-[#12372A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12372A]/40">
+          <button type="button" data-page="cultural-clubs" class="inline-flex items-center gap-2 text-[13px] font-medium tracking-[0.06em] text-[#5A6560] hover:text-[#12372A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12372A]/40">
             <span aria-hidden="true">←</span>
             <span>文化部一覧に戻る</span>
           </button>
@@ -613,33 +581,29 @@
 
         <header class="pb-8 border-b border-[#12372A]/25">
           <div class="flex flex-wrap items-center gap-3">
-            <span class="text-[11px] font-medium tracking-[0.2em] text-[#5A635E] uppercase">Interview</span>
-            <span id="detail-club-badge" class="hidden text-[11px] tracking-[0.04em] text-[#5A635E] border border-[#E2E5E1] bg-[#F2F3F0] px-2.5 py-0.5"></span>
+            <span class="text-[11px] font-medium tracking-[0.2em] text-[#5A6560] uppercase">Interview</span>
+            <span id="detail-club-badge" class="hidden text-[11px] tracking-[0.04em] text-[#5A6560] border border-[#E2E5E1] bg-[#F2F3F0] px-2.5 py-0.5"></span>
           </div>
           <h1 id="heading-club-detail" class="mt-2.5 font-serif-jp text-2xl sm:text-4xl font-semibold tracking-[0.06em] text-[#12372A]">
             <span id="detail-club-name"></span>
           </h1>
-          <p class="mt-3 text-sm tracking-[0.06em] text-[#5A635E]">
-            部長：<span id="detail-club-captain" class="text-[#1C2320] font-medium"></span>
+          <p class="mt-3 text-sm tracking-[0.06em] text-[#5A6560]">
+            部長：<span id="detail-club-captain" class="text-[#1F2925] font-medium"></span>
           </p>
         </header>
 
         <div class="mt-8">
-          <p id="detail-club-desc" class="text-[15px] leading-[1.95] text-[#1C2320]"></p>
+          <p id="detail-club-desc" class="text-[15px] leading-[1.95] text-[#1F2925]"></p>
         </div>
 
         <dl class="mt-10 border-t border-b border-[#E2E5E1] divide-y divide-[#E2E5E1]">
           <div class="py-7">
-            <dt class="font-serif-jp text-base sm:text-lg font-medium tracking-[0.04em] text-[#12372A]">
-              Q. 部の雰囲気や普段の活動を教えてください
-            </dt>
-            <dd id="detail-club-a1" class="mt-3.5 text-[14.5px] leading-[1.95] text-[#1C2320]"></dd>
+            <dt id="detail-club-q1" class="font-serif-jp text-base sm:text-lg font-medium tracking-[0.04em] text-[#12372A]"></dt>
+            <dd id="detail-club-a1" class="mt-3.5 text-[14.5px] leading-[1.95] text-[#1F2925]"></dd>
           </div>
           <div class="py-7">
-            <dt class="font-serif-jp text-base sm:text-lg font-medium tracking-[0.04em] text-[#12372A]">
-              Q. 部活でのこだわりやルールはありますか？
-            </dt>
-            <dd id="detail-club-a2" class="mt-3.5 text-[14.5px] leading-[1.95] text-[#1C2320]"></dd>
+            <dt id="detail-club-q2" class="font-serif-jp text-base sm:text-lg font-medium tracking-[0.04em] text-[#12372A]"></dt>
+            <dd id="detail-club-a2" class="mt-3.5 text-[14.5px] leading-[1.95] text-[#1F2925]"></dd>
           </div>
         </dl>
       </div>
@@ -651,7 +615,7 @@
     <section id="page-access" data-page-view="access" class="page" aria-labelledby="heading-access">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
         <header class="pb-8 border-b border-[#E2E5E1]">
-          <p class="text-[11px] font-medium tracking-[0.22em] text-[#5A635E] uppercase">Access</p>
+          <p class="text-[11px] font-medium tracking-[0.22em] text-[#5A6560] uppercase">Access</p>
           <h1 id="heading-access" class="mt-2 font-serif-jp text-2xl sm:text-4xl font-semibold tracking-[0.06em] text-[#12372A]">
             アクセス
           </h1>
@@ -661,53 +625,48 @@
           <div class="lg:col-span-5">
             <dl class="border-t border-[#E2E5E1] divide-y divide-[#E2E5E1] text-sm">
               <div class="py-4 grid grid-cols-12 gap-3">
-                <dt class="col-span-4 text-[#5A635E] font-medium">学校名</dt>
-                <dd class="col-span-8 text-[#1C2320]">私立翠ヶ丘高等学校</dd>
+                <dt class="col-span-4 text-[#5A6560] font-medium">学校名</dt>
+                <dd class="col-span-8 text-[#1F2925]">私立翠ヶ丘高等学校</dd>
               </div>
               <div class="py-4 grid grid-cols-12 gap-3">
-                <dt class="col-span-4 text-[#5A635E] font-medium">所在地</dt>
-                <dd class="col-span-8 text-[#1C2320] leading-relaxed">〒000-0001<br>翠ヶ丘市緑葉台1-2-3</dd>
+                <dt class="col-span-4 text-[#5A6560] font-medium">所在地</dt>
+                <dd class="col-span-8 text-[#1F2925] leading-relaxed">〒000-0001<br>翠ヶ丘市緑葉台1-2-3</dd>
               </div>
               <div class="py-4 grid grid-cols-12 gap-3">
-                <dt class="col-span-4 text-[#5A635E] font-medium">最寄り駅</dt>
-                <dd class="col-span-8 text-[#1C2320]">翠ヶ丘駅より徒歩8分</dd>
+                <dt class="col-span-4 text-[#5A6560] font-medium">最寄り駅</dt>
+                <dd class="col-span-8 text-[#1F2925]">翠ヶ丘駅より徒歩8分</dd>
               </div>
               <div class="py-4 grid grid-cols-12 gap-3">
-                <dt class="col-span-4 text-[#5A635E] font-medium">連絡先</dt>
-                <dd class="col-span-8 text-[#1C2320] tabular-nums">TEL 000-000-0000</dd>
+                <dt class="col-span-4 text-[#5A6560] font-medium">連絡先</dt>
+                <dd class="col-span-8 text-[#1F2925] tabular-nums">000-000-0000</dd>
               </div>
             </dl>
           </div>
 
-          <!-- ミニマルSVGアクセスマップ（コンパス印・方位ラベルなし） -->
+          <!-- ミニマルSVGアクセスマップ（コンパス印・方位表記なし） -->
           <div class="lg:col-span-7">
             <div class="bg-[#FAF9F6] border border-[#E2E5E1] p-4 sm:p-6">
-              <svg class="w-full h-auto block" viewBox="0 0 640 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="翠ヶ丘駅から緑葉公園付近を経て私立翠ヶ丘高等学校に至る案内図">
+              <svg class="w-full h-auto block" viewBox="0 0 640 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="翠ヶ丘駅から私立翠ヶ丘高等学校に至る案内図">
                 <rect width="640" height="340" fill="#FAF9F6"/>
                 <!-- 線路 -->
                 <path d="M96 24 V316" stroke="#D1D6D2" stroke-width="5"/>
                 <path d="M96 24 V316" stroke="#FAF9F6" stroke-width="1.5" stroke-dasharray="10 10"/>
-                <!-- 道路 -->
-                <path d="M122 170 H456" stroke="#E2E5E1" stroke-width="34"/>
-                <path d="M122 170 H456" stroke="#12372A" stroke-width="1.5" stroke-dasharray="6 6"/>
-                <!-- 緑葉公園 -->
-                <rect x="216" y="54" width="136" height="72" rx="2" fill="#E2E5E1" opacity="0.7"/>
-                <circle cx="246" cy="84" r="9" fill="#12372A" opacity="0.22"/>
-                <circle cx="274" cy="78" r="7" fill="#12372A" opacity="0.18"/>
-                <circle cx="318" cy="86" r="10" fill="#12372A" opacity="0.22"/>
-                <text x="284" y="114" text-anchor="middle" fill="#1C2320" font-family="'Noto Sans JP', sans-serif" font-size="11" letter-spacing="0.06em">緑葉公園</text>
+                <!-- 歩道 -->
+                <path d="M122 186 H276 Q306 186 306 156 V148 Q306 122 332 122 H458" stroke="#E2E5E1" stroke-width="32" stroke-linecap="round"/>
+                <path d="M122 186 H276 Q306 186 306 156 V148 Q306 122 332 122 H458" stroke="#12372A" stroke-width="1.5" stroke-dasharray="6 6"/>
                 <!-- 翠ヶ丘駅 -->
-                <rect x="70" y="138" width="52" height="64" fill="#FAF9F6" stroke="#12372A" stroke-width="1.5"/>
-                <rect x="84" y="154" width="24" height="32" fill="#E2E5E1"/>
-                <text x="96" y="228" text-anchor="middle" fill="#1C2320" font-family="'Noto Sans JP', sans-serif" font-size="12.5" font-weight="500">翠ヶ丘駅</text>
-                <!-- 徒歩8分 -->
-                <rect x="240" y="218" width="88" height="24" rx="2" fill="#12372A"/>
-                <text x="284" y="234" text-anchor="middle" fill="#FAF9F6" font-family="'Noto Sans JP', sans-serif" font-size="11" font-weight="500">徒歩8分</text>
-                <!-- 学校 -->
-                <rect x="456" y="88" width="148" height="164" fill="#F2F3F0" stroke="#12372A" stroke-width="1.2"/>
-                <rect x="488" y="118" width="84" height="44" fill="#12372A"/>
-                <text x="530" y="194" text-anchor="middle" fill="#12372A" font-family="'Noto Serif JP', serif" font-size="13" font-weight="600">私立翠ヶ丘</text>
-                <text x="530" y="214" text-anchor="middle" fill="#12372A" font-family="'Noto Serif JP', serif" font-size="13" font-weight="600">高等学校</text>
+                <rect x="70" y="154" width="52" height="64" fill="#FAF9F6" stroke="#12372A" stroke-width="1.5"/>
+                <rect x="84" y="170" width="24" height="32" fill="#E2E5E1"/>
+                <text x="96" y="244" text-anchor="middle" fill="#1F2925" font-family="'Noto Sans JP', sans-serif" font-size="12.5" font-weight="500">翠ヶ丘駅</text>
+                <!-- 徒歩8分ラベル -->
+                <rect x="200" y="218" width="84" height="24" rx="2" fill="#12372A"/>
+                <text x="242" y="234" text-anchor="middle" fill="#FAF9F6" font-family="'Noto Sans JP', sans-serif" font-size="11" font-weight="500">徒歩8分</text>
+                <!-- 学校エリアとピン -->
+                <rect x="458" y="64" width="146" height="176" fill="#F2F3F0" stroke="#12372A" stroke-width="1.2"/>
+                <circle cx="531" cy="116" r="10" fill="#12372A"/>
+                <circle cx="531" cy="116" r="3.5" fill="#FAF9F6"/>
+                <text x="531" y="160" text-anchor="middle" fill="#12372A" font-family="'Noto Serif JP', serif" font-size="13" font-weight="600">私立翠ヶ丘</text>
+                <text x="531" y="180" text-anchor="middle" fill="#12372A" font-family="'Noto Serif JP', serif" font-size="13" font-weight="600">高等学校</text>
               </svg>
             </div>
           </div>
@@ -717,7 +676,7 @@
 
   </main>
 
-  <!-- 共通フッター（4点のみ） -->
+  <!-- 共通フッター（指定の4要素のみ） -->
   <footer class="relative z-10 bg-[#12372A] text-[#FAF9F6]">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10">
       <div class="pb-7 border-b border-[#FAF9F6]/15">
@@ -744,136 +703,169 @@
         'access'
       ];
 
+      var DEFAULT_Q1 = 'Q. 部の雰囲気や普段の活動を教えてください';
+      var DEFAULT_Q2 = 'Q. 部活でのこだわりやルールはありますか？';
+
       /**
        * 文化部データ辞書（15団体）
        */
       var CLUBS = {
         brass: {
           name: '吹奏楽部',
-          captain: '高橋 菜々子',
+          captain: '高橋 結衣',
           shortDesc: '定期演奏会や校内行事に向けて合奏練習に取り組んでいます。',
           desc: '定期演奏会やコンクール、学校行事での演奏に向けて、パート練習から全員での合奏まで日々励んでいる文化部です。',
+          q1: DEFAULT_Q1,
           a1: '放課後はパートごとに音程やリズムを整えてから、最後に全員で合奏するのが日課です。学年を問わず仲が良く、明るい雰囲気の音楽室です。',
+          q2: DEFAULT_Q2,
           a2: '練習前後のあいさつと、楽器の丁寧な手入れを大切にしています。日々の準備が良い響きにつながると考えています。'
         },
         lightmusic: {
           name: '軽音楽部',
-          captain: '渡辺 健太',
+          captain: '中村 翔太',
           shortDesc: 'バンドごとに楽曲を選び、校内ライブや文化祭で演奏します。',
           desc: '複数のバンドに分かれ、コピー曲やオリジナル曲の練習に取り組む文化部。文化祭のステージ発表が大きな目標です。',
+          q1: DEFAULT_Q1,
           a1: '曜日ごとに交代でスタジオを使い、音のバランスを確認しながら和気あいあいと練習しています。',
+          q2: DEFAULT_Q2,
           a2: '機材の片付けと音量管理を全員で守ることです。次のバンドが気持ちよく音を出せるように心がけています。'
         },
         art: {
           name: '美術部',
-          captain: '佐伯 美咲',
+          captain: '小林 紗奈',
           shortDesc: '油彩・デッサン・立体造形など各自のテーマで制作します。',
           desc: '油彩や水彩、デッサン、立体作品など、それぞれの興味に合わせて制作活動を行う文化部。文化祭では作品展示を実施します。',
+          q1: DEFAULT_Q1,
           a1: '静かに制作へ集中する時間と、ひと区切りついたらお互いの作品に感想を言い合う時間の両方を楽しめる落ち着いた部です。',
+          q2: DEFAULT_Q2,
           a2: '筆やパレットの片付けをしっかり行うことです。次の日もすぐ制作に取りかかれる環境を保っています。'
         },
         calligraphy: {
           name: '書道部',
-          captain: '藤田 結衣',
+          captain: '渡辺 美咲',
           shortDesc: '古典の臨書や大字作品の制作を通じて書に親しみます。',
           desc: '漢字やかなの臨書を基礎とし、展覧会向けの作品や文化祭でのパフォーマンス制作に取り組む文化部です。',
+          q1: DEFAULT_Q1,
           a1: '墨の香りに包まれながら集中して筆を運ぶ、穏やかで背筋が伸びる時間です。部員同士で線の表情を見合っています。',
+          q2: DEFAULT_Q2,
           a2: '用具を丁寧に洗って整えることです。心を落ち着けて一画目に向き合う習慣を大切にしています。'
         },
         drama: {
           name: '演劇部',
-          captain: '中村 陸',
+          captain: '加藤 蓮',
           shortDesc: '脚本づくりから演技・音響・照明まで全員で舞台を作ります。',
           desc: '発声練習やエチュードを重ね、文化祭や大会に向けて一本の舞台を全員でつくり上げる文化部です。',
+          q1: DEFAULT_Q1,
           a1: '放課後は発声やストレッチで体をほぐしてから、台本の読み合わせや立ち稽古に入ります。笑い声が絶えない現場です。',
+          q2: DEFAULT_Q2,
           a2: '役者も裏方も全員が互いの役割を尊重することです。みんなで一つの作品を作る意識を大切にしています。'
         },
         photo: {
           name: '写真部',
-          captain: '小林 彩花',
+          captain: '吉田 陽菜',
           shortDesc: '日常や季節の風景を切り取り、展示や記録撮影を行います。',
           desc: '校内の日常や四季の風景をカメラに収め、文化祭での展示や学校行事の記録撮影を担当する文化部です。',
+          q1: DEFAULT_Q1,
           a1: '放課後に校庭や近所へ撮影に出かけ、部室で写真を並べて構図や光の入り方を話し合うのが定番の流れです。',
+          q2: DEFAULT_Q2,
           a2: '撮影マナーを守り、被写体への配慮を忘れないことです。まずはたくさんシャッターを切ることを勧めています。'
         },
         broadcast: {
           name: '放送部',
-          captain: '伊藤 大翔',
+          captain: '山田 大輝',
           shortDesc: '校内放送や行事の司会進行、番組制作を行っています。',
           desc: '昼の校内放送や体育祭・文化祭の司会進行、音声・映像作品の制作など幅広く活動する文化部です。',
+          q1: DEFAULT_Q1,
           a1: '放送室では原稿のチェックや発声練習をしながら、和やかな雰囲気で毎日の番組を準備しています。',
+          q2: DEFAULT_Q2,
           a2: '時間厳守と、誰にでも聞き取りやすい滑舌・テンポを意識することです。聞き手の立場に立って原稿を整えます。'
         },
         tea: {
           name: '茶道部',
-          captain: '鈴木 凛',
+          captain: '佐々木 凜',
           shortDesc: '季節の和菓子とともに点前や礼儀作法を学びます。',
           desc: '和室で点前や作法を学び、文化祭ではお茶席を設けて来校された方をおもてなしする文化部です。',
+          q1: DEFAULT_Q1,
           a1: 'お湯の音を聞きながら静かにお茶を点てる時間は、一日の終わりに気持ちが整う大切なひとときです。',
+          q2: DEFAULT_Q2,
           a2: '道具を大切に扱うことと、相手への思いやりを所作に込めることです。初心者から始めた部員も多いですよ。'
         },
         flower: {
           name: '華道部',
-          captain: '山本 紗英',
+          captain: '山口 彩乃',
           shortDesc: '季節の花材に触れながら生け花の基礎と表現を学びます。',
           desc: '四季折々の花材を用いて生け花の基礎を学び、校内の玄関や廊下、文化祭の展示を彩る文化部です。',
+          q1: DEFAULT_Q1,
           a1: '花の向きや枝ぶりをじっくり観察しながら、それぞれが思い描くバランスを探っていく穏やかな時間です。',
+          q2: DEFAULT_Q2,
           a2: 'ハサミなどの道具を安全に扱い、花材を無駄なく活かすことです。校内を歩く人が少しでも明るい気持ちになれば嬉しいです。'
         },
         literature: {
           name: '文芸部',
-          captain: '加藤 悠人',
+          captain: '松本 颯太',
           shortDesc: '小説・エッセイ・詩の創作と合評会を中心に活動します。',
           desc: '短編小説や詩、エッセイを執筆し、年数回の部誌発行と合評会を行う文化部です。',
+          q1: DEFAULT_Q1,
           a1: '静かに原稿を書く時間と、お気に入りの一冊を紹介し合う時間がある、ゆったりと居心地の良い部です。',
+          q2: DEFAULT_Q2,
           a2: '合評会ではまず相手の作品の魅力を見つけて言葉にすることです。安心して創作できる空気を守っています。'
         },
         science: {
           name: '科学部',
-          captain: '松本 優希',
+          captain: '井上 結菜',
           shortDesc: '身近な現象をテーマに実験や観察、レポート発表を行います。',
           desc: '理科棟の実験室を拠点に、結晶づくりや観察実験など身近な疑問を科学的に確かめる文化部です。',
+          q1: DEFAULT_Q1,
           a1: '班ごとにテーマを決めて実験し、うまくいった結果も予想と違った結果も全員で共有しながら考察しています。',
+          q2: DEFAULT_Q2,
           a2: '安全確認と器具の洗浄を徹底することです。基礎を守ってこそ、安心して面白い実験に取り組めます。'
         },
         pc: {
           name: 'パソコン部',
-          captain: '井上 颯真',
+          captain: '木村 悠真',
           shortDesc: 'プログラミングやデジタルイラスト、動画編集を学びます。',
           desc: 'プログラミングやCG・動画制作など、デジタルツールを使った幅広いものづくりに取り組む文化部です。',
+          q1: DEFAULT_Q1,
           a1: 'それぞれ好きなソフトや技術に触れながら、分からないところがあれば気軽に質問し合える自由な雰囲気です。',
+          q2: DEFAULT_Q2,
           a2: '共有機器を大切に使うことと、ネット上のマナー・著作権をしっかり守ることです。'
-        },
-        manga: {
-          name: '漫画研究部',
-          captain: '木村 芽依',
-          shortDesc: 'イラストや漫画の制作、部誌の発行を中心に活動します。',
-          desc: 'アナログ・デジタルそれぞれの手法で漫画やイラストを制作し、文化祭で部誌を配布する文化部です。',
-          a1: '好きな作品を語り合いながら、ネームやペン入れのコツを共有するにぎやかで自由な雰囲気です。',
-          a2: '締め切りを意識して作品を仕上げることと、お互いの作風を尊重することです。'
         },
         homeec: {
           name: '家庭科部',
-          captain: '吉田 琴音',
+          captain: '林 真央',
           shortDesc: 'お菓子づくりや小物制作など暮らしを彩る活動をしています。',
           desc: '季節のスイーツづくりや布小物のハンドメイドなど、身近なものづくりを楽しむ文化部です。',
+          q1: DEFAULT_Q1,
           a1: '調理室にいい香りが広がる明るい部活です。学年を超えてレシピや工夫を教え合いながら楽しく活動しています。',
+          q2: DEFAULT_Q2,
           a2: '手洗いと衛生管理、作業後の片付けを全員できちんと行うことです。最後まで丁寧に仕上げるのを心がけています。'
+        },
+        manga: {
+          name: '漫画研究部',
+          captain: '斎藤 健',
+          shortDesc: 'イラストや漫画の制作、部誌の発行を中心に活動します。',
+          desc: 'アナログ・デジタルそれぞれの手法で漫画やイラストを制作し、文化祭で部誌を配布する文化部です。',
+          q1: DEFAULT_Q1,
+          a1: '好きな作品を語り合いながら、ネームやペン入れのコツを共有するにぎやかで自由な雰囲気です。',
+          q2: DEFAULT_Q2,
+          a2: '締め切りを意識して作品を仕上げることと、お互いの作風を尊重することです。'
         },
         sf: {
           name: 'SF研究部',
-          captain: '桐生 遥',
+          captain: '桐生 遥（きりゅう はるか）',
           badge: '2025年度 廃部（アーカイブ）',
-          shortDesc: 'SF小説・映画の鑑賞や、理論上の時間旅行・タイムマシンの仕組みについて考察を行っていた研究部です。',
-          desc: 'SF小説・映画の鑑賞や、理論上の時間旅行・タイムマシンの構造について考察を行っていた研究部です。',
-          a1: '和気あいあいとした雰囲気で、放課後に集まってSF作品の感想を語り合ったり、黒板を使ってタイムパラドックスや「もしタイムマシンを作るとしたらどんな構造になるか」といった時空理論の図解をしたりしています。文化祭（翠陵祭）では考察冊子や簡単な模型の展示も行っていました。',
-          a2: '部全体としては謎解きとは全く無関係なのですが、あくまで部長である私（桐生）個人の趣味として謎解きやパズルが大好きで、部室の鍵のパスワードや共有データ、連絡用メモまでつい自作の謎解きにしてしまい、部員のみんなに笑われたり少し困られたりしています。'
+          shortDesc: 'SF作品の読書会や考察を中心に、時空理論や模型の展示などを行っていました。',
+          desc: 'SF作品の読書会や考察を中心に活動していた部です。放課後に集まって作品の感想を語り合ったり、黒板を使ってタイムパラドックスや「もしタイムマシンを作るとしたらどんな構造になるか」といった時空理論の図解を行ったり、文化祭（翠陵祭）では考察冊子や簡単な模型の展示も行っていました。',
+          q1: 'Q. なにかこれからの目標などはありますか',
+          a1: '今はまだ発表できませんが「2027年へ」を目標に活動しています。',
+          q2: 'Q. 部活でのこだわりやルールはありますか？',
+          a2: '謎解き自体はSF研究部全体の活動とは関係なく、完全に私（桐生）個人の趣味です。つい部室のダイヤル錠や共有メモ、データのパスワードなどを全部自作の謎解きにしてしまうので、いつも部員のみんなに苦笑いされています。'
         }
       };
 
       var CULTURE_ORDER = [
         'brass', 'lightmusic', 'art', 'calligraphy', 'drama', 'photo', 'broadcast',
-        'tea', 'flower', 'literature', 'science', 'pc', 'manga', 'homeec', 'sf'
+        'tea', 'flower', 'literature', 'science', 'pc', 'homeec', 'manga', 'sf'
       ];
 
       /**
@@ -890,7 +882,7 @@
           if (!club) continue;
 
           var badgeHtml = club.badge
-            ? '<span class="text-[10px] tracking-[0.04em] text-[#5A635E] border border-[#E2E5E1] bg-[#F2F3F0] px-2 py-0.5 whitespace-nowrap">' + club.badge + '</span>'
+            ? '<span class="text-[10px] tracking-[0.04em] text-[#5A6560] border border-[#E2E5E1] bg-[#F2F3F0] px-2 py-0.5 whitespace-nowrap">' + club.badge + '</span>'
             : '';
 
           html +=
@@ -900,7 +892,7 @@
                   '<h2 class="font-serif-jp text-lg font-semibold tracking-[0.05em] text-[#12372A]">' + club.name + '</h2>' +
                   badgeHtml +
                 '</div>' +
-                '<p class="mt-2.5 text-[13px] leading-[1.75] text-[#5A635E]">' + club.shortDesc + '</p>' +
+                '<p class="mt-2.5 text-[13px] leading-[1.75] text-[#5A6560]">' + club.shortDesc + '</p>' +
               '</div>' +
               '<div class="mt-5 pt-3 border-t border-[#E2E5E1] flex items-center justify-end">' +
                 '<span class="text-xs font-medium tracking-[0.06em] text-[#12372A]">部長インタビュー →</span>' +
@@ -920,14 +912,18 @@
         var nameEl = document.getElementById('detail-club-name');
         var captainEl = document.getElementById('detail-club-captain');
         var descEl = document.getElementById('detail-club-desc');
+        var q1El = document.getElementById('detail-club-q1');
         var a1El = document.getElementById('detail-club-a1');
+        var q2El = document.getElementById('detail-club-q2');
         var a2El = document.getElementById('detail-club-a2');
         var badgeEl = document.getElementById('detail-club-badge');
 
         if (nameEl) nameEl.textContent = club.name;
         if (captainEl) captainEl.textContent = club.captain;
         if (descEl) descEl.textContent = club.desc;
+        if (q1El) q1El.textContent = club.q1 || DEFAULT_Q1;
         if (a1El) a1El.textContent = club.a1;
+        if (q2El) q2El.textContent = club.q2 || DEFAULT_Q2;
         if (a2El) a2El.textContent = club.a2;
 
         if (badgeEl) {
@@ -958,7 +954,7 @@
       }
 
       /**
-       * 指定したページのみ表示するグローバル関数
+       * 指定したページのみ表示するグローバル関数（完全インメモリ）
        */
       window.showPage = function (pageId) {
         var targetId = VALID_PAGES.indexOf(pageId) !== -1 ? pageId : 'home';
